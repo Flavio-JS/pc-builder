@@ -1,0 +1,114 @@
+sequenceDiagram
+    %% PC Builder CLI - fluxo principal da montagem guiada.
+    %% A etapa 1 (CPU) lista sem filtro; as etapas 2 a 6 delegam a
+    %% selecao para a SelecaoFiltrada. O bloco [T] mostra a troca de peca
+    %% com copia do estado e revalidacao pelo RevalidadorMontagem.
+    autonumber
+
+    actor U as Usuário
+    participant T as Terminal
+    participant MP as MenuPrincipal
+    participant MG as MontagemGuiada
+    participant E as Etapa 1..6
+    participant SF as SelecaoFiltrada
+    participant FE as FiltroEtapa
+    participant AL as AvaliadorLimitacoes
+    participant C as CatalogoMock
+    participant M as Montagem
+    participant R as ResumoMontagem
+    participant RV as RevalidadorMontagem
+
+    Note over MP,C: Main já carregou e validou a base uma única vez
+
+    U->>T: escolhe [1] Montar PC
+    T->>MP: executar()
+    MP->>MG: new MontagemGuiada()
+    MP->>MP: montarPc()
+
+    loop enquanto etapaAtual <= 6
+        MP->>MG: categoriaAtual()
+        MG-->>MP: CategoriaComponente
+        MP->>E: executar()
+
+        alt Etapa 1: processador
+            E->>C: porCategoria(CPU)
+            C-->>E: processadores ordenados por preço
+            E->>T: lista numerada de CPUs
+            U->>T: escolhe o número
+            T-->>E: componente escolhido
+            E->>AL: avaliar(montagem, CPU)
+            AL-->>E: avisos
+            E->>M: adicionar(CPU)
+            E->>T: "Processador selecionado..."
+        else Etapas 2 a 6: placa, memória, GPU, armazenamento e fonte
+            E->>SF: executar(fluxo, categoria, apoio, mensagem)
+            SF->>FE: filtrar(categoria, montagem)
+            FE->>C: porCategoria(categoria)
+            C-->>FE: candidatos
+
+            loop para cada regra da categoria
+                FE->>FE: motivoIncompatibilidade(montagem, candidato)
+            end
+            Note over FE: 9 regras duras: C01, C02, C03, C12, C04, C05, C06, C10 e C14
+
+            FE-->>SF: ListaFiltrada (compatíveis + ocultos)
+            SF->>AL: avaliarLista(montagem, compatíveis)
+            AL-->>SF: avisos por peça
+            Note over AL: 12 regras de aviso: C09, C02, L01, L02, L04-L07, L09-L11
+
+            SF->>T: lista numerada + [M] ocultos + [L] avisos + [0] voltar
+            U->>T: escolhe número, M, L ou 0
+            T-->>SF: comando
+
+            Note over SF,T: tecla M mostra ocultos, tecla L relê avisos, tecla 0 devolve VOLTAR
+
+            alt peça escolhida tem aviso [!]
+                SF->>T: mostra aviso e pede Enter ou outro número
+                U->>T: confirma ou troca a opção
+                T-->>SF: confirmação
+            end
+
+            SF->>M: limparLimitacoesDe(categoria)
+            SF->>M: registrarLimitacoes(avisos)
+            SF->>M: adicionar(peça)
+            SF->>T: peça selecionada + mensagem
+        end
+
+        E-->>MP: CONCLUIDA
+        MP->>MG: proximaEtapa()
+        Note over E,MP: [0] Voltar devolve VOLTAR e MenuPrincipal chama etapaAnterior()
+    end
+
+    MP->>R: new ResumoMontagem(montagem)
+    R->>M: getLinhas(), custoTotal(), getLimitacoes()
+    M-->>R: peças, total e avisos
+    R->>R: ValidadorMontagem.pendencias(montagem)
+    R-->>MP: resumo completo
+    MP->>T: tabela + total + avisos + [T]/[N]/[0]
+    U->>T: escolhe [T] Trocar uma peça
+    T-->>MP: TROCAR
+
+    alt troca de peça
+        MP->>T: escolherEtapa(resumo)
+        U->>T: número da etapa
+        T-->>MP: etapa
+        MP->>M: copia()
+        M-->>MP: backup do estado
+        MP->>MG: reabrirEtapa(etapa)
+        MP->>E: executar(reaberta)
+        Note over E,M: repete a seleção da etapa escolhida
+        MP->>RV: primeiraInvalida(montagem)
+        Note over RV: reusa as regras duras do FiltroEtapa
+        RV->>M: percorre as peças escolhidas
+
+        alt configuração válida
+            RV-->>MP: Optional.empty()
+            MP-->>U: volta ao resumo recalculado
+        else configuração inválida
+            RV-->>MP: EtapaInvalida(etapa, motivo)
+            MP->>T: "Configuração inválida: revise a etapa X"
+            MP->>MG: reabrirEtapa(etapa apontada)
+        end
+    else nova montagem ou sair
+        MP-->>U: [N] recomeça com montagem vazia / [0] encerra
+    end
