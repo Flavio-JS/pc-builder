@@ -60,17 +60,6 @@ public final class AvaliadorLimitacoes {
         return porComponente;
     }
 
-    public List<String> pendencias(Montagem atual, Componente candidato) {
-        Objects.requireNonNull(atual, "atual");
-        Objects.requireNonNull(candidato, "candidato");
-        Montagem comCandidato = comCandidato(atual, candidato);
-        List<String> pendencias = new ArrayList<>();
-        for (RegraLimitacao regra : regras) {
-            pendencias.addAll(regra.dadosAusentes(comCandidato, candidato));
-        }
-        return List.copyOf(pendencias);
-    }
-
     private static Montagem comCandidato(Montagem atual, Componente candidato) {
         Montagem copia = new Montagem();
         for (Componente peca : atual.pecas().values()) {

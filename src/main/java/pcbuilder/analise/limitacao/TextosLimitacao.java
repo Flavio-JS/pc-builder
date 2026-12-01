@@ -19,7 +19,6 @@ import pcbuilder.modelo.Processador;
 public final class TextosLimitacao {
 
     public static final String ESCOLHA_VALIDA = "A escolha continua valida.";
-    public static final String SEM_DADOS = "Sem dados para calcular";
 
     private static final String MARCADOR = "[!]";
     private static final String IDENTACAO = "    ";

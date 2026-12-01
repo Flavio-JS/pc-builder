@@ -65,9 +65,6 @@ escolhidas no topo e variantes `2x` de memoria).
   alinhadas, `[!]` sem deslocar a numeracao, tela limpa no inicio de cada etapa com as
   pecas ja escolhidas no topo e um lembrete compacto da etapa junto ao prompt. No aviso
   de uma selecao, o prompt aceita `[Enter]` para confirmar ou o numero de outra opcao.
-* Com `--explicar-filtro`, cada item oculto tambem e escrito no `stderr` (depuracao).
-* Com `--detalhar-limitacoes`, ao selecionar uma peca o programa imprime os dados que
-  faltam para calcular alguma regra (`Sem dados para calcular: ...`).
 * O usuario leigo so digita **numeros de opcao**: nenhuma especificacao tecnica e
   pedida e nenhuma peca e escolhida automaticamente.
 
@@ -76,11 +73,8 @@ escolhidas no topo e variantes `2x` de memoria).
 Precisa de **JDK 17+** (testado com o 25). Estando nesta pasta (`pc-builder/`):
 
 ```bash
-./scripts/testar.sh                  # compila tudo e roda os testes das HUs 001 a 011
-./scripts/executar.sh                # carrega a base e abre o menu principal
-./scripts/executar.sh --validar-base # carrega a base e mostra os problemas
-./scripts/executar.sh --explicar-filtro # escreve cada item oculto no stderr
-./scripts/executar.sh --detalhar-limitacoes # mostra os avisos [!] completos
+./scripts/testar.sh   # compila tudo e roda os testes das HUs 001 a 011
+./scripts/executar.sh # carrega a base e abre o menu principal
 ```
 
 Windows (Prompt de Comando):
@@ -88,7 +82,6 @@ Windows (Prompt de Comando):
 ```bat
 scripts\testar.bat
 scripts\executar.bat
-scripts\executar.bat --validar-base
 ```
 
 Se o script nao executar direto, use `bash scripts/testar.sh`.

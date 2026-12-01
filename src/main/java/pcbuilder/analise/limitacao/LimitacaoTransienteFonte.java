@@ -48,19 +48,6 @@ public final class LimitacaoTransienteFonte implements RegraLimitacao {
                 .construir());
     }
 
-    @Override
-    public List<String> dadosAusentes(Montagem montagem, Componente candidato) {
-        if (!regraSeAplica(candidato)) {
-            return List.of();
-        }
-        Optional<PlacaVideo> gpu = ComponentesDaMontagem.placaVideo(montagem);
-        if (ComponentesDaMontagem.fonte(montagem).isPresent() && gpu.isPresent()
-                && gpu.get().getPicoTransienteWatts() == null) {
-            return List.of("L06: pico transiente da placa de video nao cadastrado");
-        }
-        return List.of();
-    }
-
     private static boolean regraSeAplica(Componente candidato) {
         CategoriaComponente categoria = candidato.getCategoria();
         return categoria == CategoriaComponente.FONTE

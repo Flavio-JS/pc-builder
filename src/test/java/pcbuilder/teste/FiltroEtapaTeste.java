@@ -4,7 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 
 import pcbuilder.analise.CalculadoraConsumo;
@@ -70,7 +69,6 @@ public final class FiltroEtapaTeste {
         memoriaEcc();
         videoIntegradoNaoOcultaGpu();
         nenhumCompativel();
-        explicarFiltroRegistraOcultos();
         telaListaFiltrada();
         telaSemCompativeis();
         contagemEMotivoPredominante();
@@ -502,21 +500,6 @@ public final class FiltroEtapaTeste {
                 lista.quantidadeOcultos());
         Assercao.verdadeiro("C01: motivo predominante explica a lista vazia",
                 lista.motivoPredominante().orElse("").contains("processador AM3"));
-    }
-
-    private static void explicarFiltroRegistraOcultos() {
-        List<String> linhas = new ArrayList<>();
-        FiltroEtapa explicativo = FiltroEtapa.explicativo(CATALOGO, linhas::add);
-
-        ListaFiltrada lista = explicativo.filtrar(CategoriaComponente.PLACA_MAE,
-                montagem(cpuAm5()));
-
-        Assercao.iguais("explicar filtro: uma linha por item oculto",
-                lista.quantidadeOcultos(), linhas.size());
-        Assercao.verdadeiro("explicar filtro: linha cita o motivo do oculto",
-                linhas.get(0).contains(lista.getOcultos().get(0).getMotivo()));
-        Assercao.verdadeiro("explicar filtro: linha identifica o componente",
-                linhas.get(0).contains(lista.getOcultos().get(0).getComponente().getModelo()));
     }
 
     private static void telaListaFiltrada() {

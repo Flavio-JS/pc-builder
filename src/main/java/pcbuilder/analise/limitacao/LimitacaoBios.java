@@ -49,22 +49,6 @@ public final class LimitacaoBios implements RegraLimitacao {
                 .construir());
     }
 
-    @Override
-    public List<String> dadosAusentes(Montagem montagem, Componente candidato) {
-        if (!regraSeAplica(candidato)) {
-            return List.of();
-        }
-        Optional<Processador> cpu = ComponentesDaMontagem.cpu(montagem);
-        Optional<PlacaMae> placaMae = ComponentesDaMontagem.placaMae(montagem);
-        if (cpu.isPresent() && cpu.get().getAnoLancamento() == null) {
-            return List.of("C09: ano de lancamento do processador nao cadastrado");
-        }
-        if (placaMae.isPresent() && RequisitoBIOS.anoDoChipset(placaMae.get().getChipset()) <= 0) {
-            return List.of("C09: geracao do chipset nao mapeada para estimar a BIOS minima");
-        }
-        return List.of();
-    }
-
     private static boolean regraSeAplica(Componente candidato) {
         CategoriaComponente categoria = candidato.getCategoria();
         return categoria == CategoriaComponente.CPU

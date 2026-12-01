@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.Consumer;
 
 import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.mock.CatalogoMock;
@@ -27,22 +26,10 @@ public final class FiltroEtapa {
 
     private final CatalogoMock catalogo;
     private final List<RegraFiltro> regras;
-    private final Consumer<String> registro;
 
     public FiltroEtapa(CatalogoMock catalogo) {
-        this(catalogo, REGRAS_PADRAO, linha -> { });
-    }
-
-    public FiltroEtapa(CatalogoMock catalogo, List<RegraFiltro> regras,
-            Consumer<String> registro) {
         this.catalogo = Objects.requireNonNull(catalogo, "catalogo");
-        this.regras = List.copyOf(regras);
-        this.registro = Objects.requireNonNull(registro, "registro");
-    }
-
-    public static FiltroEtapa explicativo(CatalogoMock catalogo, Consumer<String> destino) {
-        return new FiltroEtapa(catalogo, REGRAS_PADRAO,
-                Objects.requireNonNull(destino, "destino"));
+        this.regras = REGRAS_PADRAO;
     }
 
     public static List<RegraFiltro> regrasPadrao() {
@@ -62,7 +49,6 @@ public final class FiltroEtapa {
                 continue;
             }
             ocultos.add(new ItemOculto(candidato, motivo.get()));
-            registro.accept("oculto: " + candidato + " - incompativel: " + motivo.get());
         }
         if (categoria == CategoriaComponente.MEMORIA) {
             compativeis.addAll(variantesComDoisPentes(compativeis, montagem));

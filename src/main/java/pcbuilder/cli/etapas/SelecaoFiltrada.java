@@ -10,7 +10,6 @@ import java.util.function.Function;
 import pcbuilder.analise.filtro.FiltroEtapa;
 import pcbuilder.analise.filtro.ListaFiltrada;
 import pcbuilder.analise.limitacao.AvaliadorLimitacoes;
-import pcbuilder.analise.limitacao.TextosLimitacao;
 import pcbuilder.cli.TabelaComponentes;
 import pcbuilder.cli.TelaEtapa;
 import pcbuilder.cli.Terminal;
@@ -198,11 +197,6 @@ public final class SelecaoFiltrada {
         montagem.registrarLimitacoes(avisos);
         montagem.adicionar(componente);
         terminal.linha(mensagemSelecionada.apply(componente));
-        if (terminal.isDetalharLimitacoes()) {
-            for (String pendencia : avaliador.pendencias(montagem, componente)) {
-                terminal.linha("    " + TextosLimitacao.SEM_DADOS + ": " + pendencia);
-            }
-        }
     }
 
     @FunctionalInterface

@@ -99,14 +99,12 @@ classDiagram
     <<analise.limitacao: avisos, nunca bloqueios>>
     +avaliar(montagem, candidato)
     +avaliarLista(montagem, candidatos)
-    +pendencias(montagem, candidato)
   }
 
   class RegraLimitacao {
     <<interface: encaixa, mas perde desempenho>>
     +id() String
     +avaliar(montagem, candidato)
-    +dadosAusentes(montagem, candidato)
   }
 
   class Montagem {

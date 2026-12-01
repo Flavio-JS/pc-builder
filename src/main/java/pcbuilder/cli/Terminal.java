@@ -15,14 +15,9 @@ public final class Terminal {
 
     private final BufferedReader entrada;
     private final PrintStream saida;
-    private final boolean detalharLimitacoes;
 
     public Terminal() {
         this(new InputStreamReader(System.in));
-    }
-
-    public Terminal(boolean detalharLimitacoes) {
-        this(new InputStreamReader(System.in), System.out, detalharLimitacoes);
     }
 
     public Terminal(Reader entrada) {
@@ -30,17 +25,8 @@ public final class Terminal {
     }
 
     public Terminal(Reader entrada, PrintStream saida) {
-        this(entrada, saida, false);
-    }
-
-    public Terminal(Reader entrada, PrintStream saida, boolean detalharLimitacoes) {
         this.entrada = new BufferedReader(entrada);
         this.saida = saida;
-        this.detalharLimitacoes = detalharLimitacoes;
-    }
-
-    public boolean isDetalharLimitacoes() {
-        return detalharLimitacoes;
     }
 
     public void imprimir(String texto) {

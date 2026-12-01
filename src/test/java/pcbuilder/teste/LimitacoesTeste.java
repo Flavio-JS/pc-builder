@@ -162,9 +162,6 @@ public final class LimitacoesTeste {
         List<Limitacao> avisos = AVALIADOR.avaliar(atual, fonte);
         Assercao.verdadeiro("L06: GPU sem pico transiente nao gera aviso falso",
                 avisos.stream().noneMatch(aviso -> "L06".equals(aviso.getRegraId())));
-        Assercao.verdadeiro("L06: o dado ausente aparece no detalhe",
-                AVALIADOR.pendencias(atual, fonte).stream()
-                        .anyMatch(pendencia -> pendencia.startsWith("L06")));
     }
 
     private static void picoTransienteAcimaDoTrilho() {

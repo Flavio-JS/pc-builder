@@ -93,21 +93,4 @@ public final class LimitacaoMemoria implements RegraLimitacao {
                 .severidade(SeveridadeLimitacao.AVISO)
                 .construir());
     }
-
-    @Override
-    public List<String> dadosAusentes(Montagem montagem, Componente candidato) {
-        Optional<Processador> cpu = ComponentesDaMontagem.cpu(montagem);
-        if (categoriaAvaliada(candidato) && cpu.isPresent()
-                && cpu.get().getFrequenciaMaximaSincronaMTs() == null) {
-            return List.of("L04: frequencia maxima sincrona do processador nao cadastrada");
-        }
-        return List.of();
-    }
-
-    private static boolean categoriaAvaliada(Componente candidato) {
-        CategoriaComponente categoria = candidato.getCategoria();
-        return categoria == CategoriaComponente.MEMORIA
-                || categoria == CategoriaComponente.CPU
-                || categoria == CategoriaComponente.PLACA_MAE;
-    }
 }

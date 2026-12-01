@@ -33,15 +33,9 @@ public final class MenuPrincipal {
     private final AvaliadorLimitacoes avaliador = new AvaliadorLimitacoes();
 
     public MenuPrincipal(CatalogoMock catalogo, Terminal terminal) {
-        this(catalogo, terminal, false);
-    }
-
-    public MenuPrincipal(CatalogoMock catalogo, Terminal terminal, boolean explicarFiltro) {
         this.catalogo = catalogo;
         this.terminal = terminal;
-        this.filtro = explicarFiltro
-                ? FiltroEtapa.explicativo(catalogo, System.err::println)
-                : new FiltroEtapa(catalogo);
+        this.filtro = new FiltroEtapa(catalogo);
     }
 
     public int executar() {
