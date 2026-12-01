@@ -20,17 +20,10 @@ import pcbuilder.servico.ProblemaCadastro;
 import pcbuilder.servico.ResultadoValidacao;
 import pcbuilder.servico.ValidadorCadastro;
 
-/**
- * Testes da HU-001: 1 caso por verificacao do checklist, id duplicado e contagem de
- * itens por categoria.
- *
- * <p>Execucao (sem JUnit): {@code java -cp build/classes;build/classes-test pcbuilder.teste.ValidadorCadastroTeste}.</p>
- */
 public final class ValidadorCadastroTeste {
 
     private static final ValidadorCadastro VALIDADOR = new ValidadorCadastro();
 
-    /** Categorias que o fluxo guiado usa (secao 1.3 do modelo de dados). */
     private static final List<CategoriaComponente> CATEGORIAS_ATIVAS = List.of(
             CategoriaComponente.CPU,
             CategoriaComponente.PLACA_MAE,
@@ -40,7 +33,6 @@ public final class ValidadorCadastroTeste {
             CategoriaComponente.FONTE);
 
     private ValidadorCadastroTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -64,7 +56,6 @@ public final class ValidadorCadastroTeste {
         System.exit(Assercao.concluir());
     }
 
-    /** CPU que passa em todas as verificacoes; cada teste altera so o que precisa. */
     private static Processador.Builder cpuValida() {
         return Processador.builder()
                 .id("cpu-teste")
@@ -93,7 +84,6 @@ public final class ValidadorCadastroTeste {
                 .indiceDesempenhoMultithread(85);
     }
 
-    /** SSD NVMe valido; os testes de aplicabilidade trocam apenas os campos condicionais. */
     private static Armazenamento.Builder nvmeValido() {
         return Armazenamento.builder()
                 .id("ssd-teste")
@@ -130,9 +120,6 @@ public final class ValidadorCadastroTeste {
         return false;
     }
 
-    // ------------------------------------------------------- casos do checklist
-
-    /** Verificacao 1: campo obrigatorio ausente ou vazio descarta o registro. */
     private static void verificacao1CamposObrigatorios() {
         List<ProblemaCadastro> semPreco = VALIDADOR.avaliar(cpuValida().precoMedioBRL((String) null).construir());
         Assercao.verdadeiro("1: CPU sem precoMedioBRL gera ERRO 1",
@@ -147,7 +134,6 @@ public final class ValidadorCadastroTeste {
                 possuiErro(completa, ValidadorCadastro.OBRIGATORIOS));
     }
 
-    /** Verificacao 2: campo numerico recebe texto ("2 pentes" em quantidadePentes). */
     private static void verificacao2NumeroComTexto() {
         List<ProblemaCadastro> problemas = VALIDADOR.avaliar(
                 ComponenteFake.cpuValida().campo("threads", "16 threads").construir());
@@ -155,7 +141,6 @@ public final class ValidadorCadastroTeste {
                 possuiErro(problemas, ValidadorCadastro.NUMERO_COM_TEXTO));
     }
 
-    /** Verificacao 3: o valor repete a unidade que ja esta no nome do campo. */
     private static void verificacao3UnidadeDuplicada() {
         List<ProblemaCadastro> problemas = VALIDADOR.avaliar(
                 ComponenteFake.cpuValida().campo("tdpWatts", "65W").construir());
@@ -163,7 +148,6 @@ public final class ValidadorCadastroTeste {
                 possuiErro(problemas, ValidadorCadastro.UNIDADE_DUPLICADA));
     }
 
-    /** Verificacao 4: valor fora do dominio do enum (inclusive com espaco sobrando). */
     private static void verificacao4DominioDosEnums() {
         List<ProblemaCadastro> foraDoDominio = VALIDADOR.avaliar(
                 ComponenteFake.cpuValida().campo("soquete", "AM5 ").construir());
@@ -176,14 +160,12 @@ public final class ValidadorCadastroTeste {
                 possuiErro(textoExato, ValidadorCadastro.DOMINIO_ENUM));
     }
 
-    /** Verificacao 5: zero/negativo em campo que so aceita valor positivo. */
     private static void verificacao5ValoresPositivos() {
         List<ProblemaCadastro> problemas = VALIDADOR.avaliar(cpuValida().nucleosFisicos(0).construir());
         Assercao.verdadeiro("5: nucleosFisicos = 0 gera ERRO 5",
                 possuiErro(problemas, ValidadorCadastro.VALORES_POSITIVOS));
     }
 
-    /** Verificacao 6: null so onde o campo nao se aplica (NVMe x SATA). */
     private static void verificacao6AplicabilidadeDoNull() {
         List<ProblemaCadastro> nvmeIncompleto = VALIDADOR.avaliar(nvmeValido().versaoPCIe(null).construir());
         Assercao.verdadeiro("6: NVMe sem versaoPCIe gera ERRO 6",
@@ -194,7 +176,6 @@ public final class ValidadorCadastroTeste {
                 possuiProblema(nvmeCompleto, ValidadorCadastro.APLICABILIDADE_NULL));
     }
 
-    /** Verificacao 7: relacoes internas do registro (base > boost, trilho 12 V etc.). */
     private static void verificacao7CoerenciaInterna() {
         List<ProblemaCadastro> cpuIncoerente = VALIDADOR.avaliar(
                 cpuValida().frequenciaBaseMHz(6000).frequenciaBoostMHz(3800).construir());
@@ -206,7 +187,6 @@ public final class ValidadorCadastroTeste {
                 possuiProblema(cpuCoerente, ValidadorCadastro.COERENCIA));
     }
 
-    /** Verificacao 8: dois registros com o mesmo id - o segundo e descartado. */
     private static void verificacao8IdUnico() {
         Componente primeiro = cpuValida().construir();
         Componente repetido = cpuValida().modelo("Outra CPU com o mesmo id").construir();
@@ -217,7 +197,6 @@ public final class ValidadorCadastroTeste {
         Assercao.iguais("8: apenas o primeiro registro com o id permanece", 1, resultado.getTotalValidos());
     }
 
-    /** Verificacao 9: campo calculado gravado no cadastro. */
     private static void verificacao9CampoDerivado() {
         List<ProblemaCadastro> problemas = VALIDADOR.avaliar(
                 ComponenteFake.cpuValida().campo("consumoTotalSistemaWatts", 410).construir());
@@ -225,7 +204,6 @@ public final class ValidadorCadastroTeste {
                 possuiErro(problemas, ValidadorCadastro.CAMPO_DERIVADO));
     }
 
-    /** Verificacao 10: campo curinga escondendo varias informacoes. */
     private static void verificacao10CampoGenerico() {
         List<ProblemaCadastro> problemas = VALIDADOR.avaliar(
                 ComponenteFake.cpuValida().campo("especificacoes", "8 nucleos, AM5, 65W").construir());
@@ -233,9 +211,6 @@ public final class ValidadorCadastroTeste {
                 possuiErro(problemas, ValidadorCadastro.CAMPO_GENERICO));
     }
 
-    // ------------------------------------------------------------ base mockada
-
-    /** Minimo de 3 itens por categoria ativa e um catalogo grande vindo do OpenDB. */
     private static void contagemPorCategoria() {
         CatalogoMock catalogo = CatalogoMock.criar();
 
@@ -257,7 +232,6 @@ public final class ValidadorCadastroTeste {
                 + processadores + ")", processadores >= 100);
     }
 
-    /** A base precisa manter os pares incompativeis que exercitam o filtro (HU-003). */
     private static void paresIncompativeis() {
         CatalogoMock catalogo = CatalogoMock.criar();
 
@@ -281,7 +255,6 @@ public final class ValidadorCadastroTeste {
                 gpuCom16Pin && fonteSem16Pin);
     }
 
-    /** Mensagem exigida pela HU-001, no formato {@code Base carregada: N, X erro(s), Y aviso(s).} */
     private static void resumoDaCarga() {
         ResultadoValidacao resultado = CatalogoMock.criar().getResultadoValidacao();
 
@@ -295,7 +268,6 @@ public final class ValidadorCadastroTeste {
                 resultado.resumo());
     }
 
-    /** Registro com ERRO sai da carga, mas continua contado no total avaliado. */
     private static void registroInvalidoEhDescartado() {
         Componente valido = cpuValida().construir();
         Componente invalido = cpuValida().id("cpu-invalida").threads(0).construir();

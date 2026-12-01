@@ -11,36 +11,13 @@ import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Montagem;
 
-/**
- * Revalida a montagem inteira depois de uma troca (HU-011).
- *
- * <p>Roda as mesmas regras duras do filtro (C01, C02, C03, C04, C05, C10, C12, C14) sobre
- * cada peca <strong>ja escolhida</strong>: a peca e retirada da montagem e comparada com o
- * resto, exatamente como o filtro faz com um candidato. A primeira etapa invalida e
- * devolvida com o motivo para o menu levar o usuario direto a ela.</p>
- *
- * <p>A regra C06 (CPU sem video integrado) nao oculta modelos, entao o caso "trocou a CPU
- * para uma sem iGPU e nao ha placa de video" e tratado explicitamente.</p>
- */
 public final class RevalidadorMontagem {
 
-    /**
-     * Primeira etapa invalida, na ordem do fluxo.
-     *
-     * @param montagem montagem com as pecas escolhidas
-     * @return a etapa a revisar, ou vazio quando a montagem continua valida
-     */
     public Optional<EtapaInvalida> primeiraInvalida(Montagem montagem) {
         List<EtapaInvalida> todas = invalidas(montagem);
         return todas.isEmpty() ? Optional.empty() : Optional.of(todas.get(0));
     }
 
-    /**
-     * Todas as etapas invalidas, na ordem do fluxo (um motivo por etapa).
-     *
-     * @param montagem montagem com as pecas escolhidas
-     * @return as etapas a revisar; vazio quando a montagem continua valida
-     */
     public List<EtapaInvalida> invalidas(Montagem montagem) {
         Objects.requireNonNull(montagem, "montagem");
         List<EtapaInvalida> invalidas = new ArrayList<>();
@@ -84,7 +61,6 @@ public final class RevalidadorMontagem {
         return copia;
     }
 
-    /** Etapa que precisa ser revista, com o motivo em uma linha. */
     public static final class EtapaInvalida {
 
         private final int etapa;

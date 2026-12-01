@@ -8,7 +8,6 @@ import pcbuilder.enums.Certificado80Plus;
 import pcbuilder.enums.Modularidade;
 import pcbuilder.enums.PadraoATX;
 
-/** Fonte de alimentacao (PSU) - secao 8 do modelo de dados. */
 public final class Fonte extends Componente {
 
     private final int potenciaTotalWatts;
@@ -138,7 +137,6 @@ public final class Fonte extends Componente {
         return campos;
     }
 
-    /** Builder de {@link Fonte}; a categoria ja sai fixa como {@code FONTE}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private int potenciaTotalWatts;

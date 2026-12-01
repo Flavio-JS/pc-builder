@@ -6,14 +6,6 @@ import java.text.Normalizer;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
-/**
- * Regras de derivacao e formatacao usadas pelo conversor OpenDB -> base do projeto.
- *
- * <p>O catalogo OpenDB nao traz todos os campos que o modelo de dados exige (preco,
- * tensoes, VRM, indices de desempenho, velocidades de SSD...). Estas heuristicas
- * preenchem o que falta de forma deterministica; cada regra esta documentada em
- * {@code docs/base-mockada.md}.</p>
- */
 final class Heuristicas {
 
     private static final Pattern ACENTOS = Pattern.compile("\\p{M}");
@@ -43,17 +35,8 @@ final class Heuristicas {
     private static final int LIMITE_SLUG = 40;
 
     private Heuristicas() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
-    /**
-     * Reduz o nome comercial do catalogo a um "modelo" sem as especificacoes que ja
-     * vivem em campos proprios (capacidade, frequencia, potencia, cor, formato).
-     *
-     * @param nome       {@code metadata.name} do catalogo
-     * @param fabricante fabricante, para remover o prefixo repetido
-     * @return nome limpo (ou o original, se a limpeza esvaziar o texto)
-     */
     static String limparNome(String nome, String fabricante) {
         if (nome == null || nome.isBlank()) {
             return nome;
@@ -83,7 +66,6 @@ final class Heuristicas {
         return resultado.isBlank() ? nome.trim() : resultado;
     }
 
-    /** Corta o texto no primeiro termo de marketing ("High-Speed", "and", "up to"...). */
     private static String cortarMarketing(String nome) {
         String resultado = nome;
         for (String marcador : CORTES) {
@@ -95,7 +77,6 @@ final class Heuristicas {
         return resultado;
     }
 
-    /** Gera o identificador do registro: prefixo + modelo + 12 caracteres do UUID. */
     static String id(String prefixo, String nome, String opendbId) {
         StringBuilder resultado = new StringBuilder(prefixo).append('-').append(slug(nome));
         if (opendbId != null && !opendbId.isBlank()) {
@@ -116,19 +97,11 @@ final class Heuristicas {
         return slug.isBlank() ? "sem-nome" : slug;
     }
 
-    /** Preco ficticio arredondado para a dezena de reais menos dez centavos. */
     static BigDecimal preco(double valorBruto) {
         double valor = Math.max(49.90, Math.round(valorBruto / 10.0) * 10.0 - 0.10);
         return BigDecimal.valueOf(valor).setScale(2, RoundingMode.HALF_UP);
     }
 
-    /**
-     * Normaliza um indicador de desempenho bruto para a escala 1-100 do modelo.
-     *
-     * @param valor  indicador do componente
-     * @param minimo menor indicador do catalogo
-     * @param maximo maior indicador do catalogo
-     */
     static int normalizar(double valor, double minimo, double maximo) {
         if (maximo <= minimo) {
             return 50;
@@ -137,7 +110,6 @@ final class Heuristicas {
         return (int) Math.max(1, Math.min(100, indice));
     }
 
-    /** Arredonda para o multiplo de 50 mais proximo (usado em fonte recomendada). */
     static int multiplo50(double valor) {
         return (int) Math.max(50, Math.round(valor / 50.0) * 50);
     }

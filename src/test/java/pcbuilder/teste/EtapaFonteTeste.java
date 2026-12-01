@@ -44,13 +44,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 import pcbuilder.servico.resumos.ResumoFonte;
 
-/**
- * Testes da HU-009: etapa 6 (fonte) com requisitos de potencia/conectores, filtro
- * C10/C14, avisos L06/L09, comando {@code [C]} e a mensagem de selecao.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.EtapaFonteTeste}.</p>
- */
 public final class EtapaFonteTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -58,7 +51,6 @@ public final class EtapaFonteTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private EtapaFonteTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -78,8 +70,6 @@ public final class EtapaFonteTeste {
         System.exit(Assercao.concluir());
     }
 
-    // ------------------------------------------------------------ linha de apoio
-
     private static void resumoDaLinhaDeApoio() {
         Fonte fonte = fonte(750, 744, 1, 2, 0, 1, Certificado80Plus.GOLD);
         Assercao.iguais("resumo: linha de apoio da fonte",
@@ -94,8 +84,6 @@ public final class EtapaFonteTeste {
         Assercao.iguais("resumo: componente que nao e fonte", "",
                 ResumoFonte.linhaDeApoio(cpu(true, 100)));
     }
-
-    // --------------------------------------------------------- requisitos (C10/C14)
 
     private static void requisitosDaFonte() {
         Montagem montagem = montagem(cpu(true, 140), placa(1),
@@ -115,8 +103,6 @@ public final class EtapaFonteTeste {
         Assercao.iguais("requisitos: sem GPU so a placa-mae exige conector",
                 "1x 8-pinos (placa-mae)", RequisitosFonte.descricaoConectores(semGpu));
     }
-
-    // ------------------------------------------------------ consumo detalhado
 
     private static void detalhamentoDoConsumo() {
         Montagem montagem = montagem(cpu(false, 140), placa(1), memoria(), ssd(5),
@@ -148,8 +134,6 @@ public final class EtapaFonteTeste {
                 CalculadoraConsumo.detalhar(soCpu).stream()
                         .anyMatch(item -> item.getDescricao().startsWith("Reserva")));
     }
-
-    // ------------------------------------------------------ C10 / C14 (filtros)
 
     private static void filtroDeConectores() {
         FiltroConectoresFonte filtro = new FiltroConectoresFonte();
@@ -203,8 +187,6 @@ public final class EtapaFonteTeste {
                 lista.getCompativeis().stream().map(Fonte.class::cast)
                         .allMatch(item -> item.getPotenciaTotalWatts() >= 770));
     }
-
-    // ------------------------------------------------------ etapa 6 (tela)
 
     private static void etapaFonte() {
         Montagem montagem = montagem(cpu(false, 140), placa(1), memoria(), ssd(5),
@@ -283,8 +265,6 @@ public final class EtapaFonteTeste {
                 saida.texto().contains("Conectores exigidos: 1x 8-pinos (placa-mae)"));
     }
 
-    // ------------------------------------------------------ L06 / L09 (avisos)
-
     private static void avisosDeEficienciaERisco() {
         Montagem montagem = montagem(cpu(false, 140), placa(1), memoria(), ssd(5),
                 gpu(1, 0, 0, 220, 350, 12, Resolucao.QHD_1440P));
@@ -348,8 +328,6 @@ public final class EtapaFonteTeste {
         Assercao.verdadeiro("menu: total no resumo", texto.contains("TOTAL: R$"));
         Assercao.verdadeiro("menu: rodape do resumo", texto.contains(TelaResumo.RODAPE));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu(boolean videoIntegrado, int consumoMaximo) {
         return Processador.builder()
@@ -532,8 +510,6 @@ public final class EtapaFonteTeste {
         throw new IllegalStateException("base sem CPU com videoIntegrado=" + videoIntegrado);
     }
 
-    /** Linha extra para o aviso de selecao ({@code [Enter]}) quando o item tem aviso. */
-    /** Linha de apoio do alvo, com as colunas alinhadas como na tela. */
     private static String apoioAlinhado(ListaFiltrada lista, Componente alvo) {
         int indice = lista.getCompativeis().indexOf(alvo);
         List<String> apoios = lista.getCompativeis().stream()
@@ -545,7 +521,6 @@ public final class EtapaFonteTeste {
         return temAviso ? "\n" : "";
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

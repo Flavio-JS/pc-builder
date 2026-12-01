@@ -1,6 +1,5 @@
 package pcbuilder.enums;
 
-/** Formato fisico do armazenamento (secao 12 do modelo de dados). */
 public enum FormatoArmazenamento {
 
     M2_2280,

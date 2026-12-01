@@ -9,7 +9,6 @@ import pcbuilder.enums.FormatoPlacaMae;
 import pcbuilder.enums.Soquete;
 import pcbuilder.enums.TipoMemoria;
 
-/** Placa-mae - secao 4 do modelo de dados. */
 public final class PlacaMae extends Componente {
 
     private final Soquete soqueteCPU;
@@ -223,7 +222,6 @@ public final class PlacaMae extends Componente {
         return campos;
     }
 
-    /** Builder de {@link PlacaMae}; a categoria ja sai fixa como {@code PLACA_MAE}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private Soquete soqueteCPU;

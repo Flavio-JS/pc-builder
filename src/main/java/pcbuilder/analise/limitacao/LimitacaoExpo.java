@@ -12,17 +12,6 @@ import pcbuilder.modelo.Memoria;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 
-/**
- * Alerta <strong>C02</strong> (parte de aviso) - perfil de memoria EXPO/XMP x placa-mae.
- *
- * <p>O kit encaixa no slot (a parte dura da C02 e o filtro de tipo DDR), mas se a placa
- * nao suporta <strong>nenhum</strong> dos perfis do kit, ele roda no perfil JEDEC - mais
- * lento que a frequencia anunciada. Na pratica e um aviso para o usuario nao pagar por
- * velocidade que nao vai usar; a escolha continua valida.</p>
- *
- * <p>Se o kit tem EXPO e XMP e a placa suporta ao menos um dos dois, nao ha aviso: o
- * perfil suportado entrega a frequencia.</p>
- */
 public final class LimitacaoExpo implements RegraLimitacao {
 
     @Override

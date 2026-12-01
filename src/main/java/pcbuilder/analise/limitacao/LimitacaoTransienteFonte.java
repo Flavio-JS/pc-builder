@@ -13,17 +13,6 @@ import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaVideo;
 
-/**
- * Regra <strong>L06</strong> (parte de aviso) - pico transiente da GPU x trilho de 12 V.
- *
- * <p>A parte dura de L06 (fonte menor que o consumo com margem) e o filtro C14, que
- * oculta a fonte. Aqui entra so o {@code RISCO}: picos de milissegundos da GPU acima do
- * que o trilho de 12 V entrega fazem a maquina desligar sob carga - a fonte continua
- * selecionavel, mas com aviso.</p>
- *
- * <p>GPU sem {@code picoTransienteWatts} cadastrado <strong>nao</strong> gera aviso
- * falso: o dado ausente so aparece em {@code --detalhar-limitacoes}.</p>
- */
 public final class LimitacaoTransienteFonte implements RegraLimitacao {
 
     @Override

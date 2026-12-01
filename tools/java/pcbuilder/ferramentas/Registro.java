@@ -6,7 +6,6 @@ import java.util.Map;
 
 import pcbuilder.json.Json;
 
-/** Atalhos de leitura sobre um registro JSON do catalogo OpenDB. */
 final class Registro {
 
     private final Object bruto;
@@ -27,13 +26,11 @@ final class Registro {
         return valor(caminho) instanceof BigDecimal numero ? numero : null;
     }
 
-    /** Inteiro com zero como valor padrao. */
     int inteiro(String caminho) {
         BigDecimal numero = numero(caminho);
         return numero == null ? 0 : numero.intValue();
     }
 
-    /** Inteiro que pode ser nulo (campo opcional). */
     Integer inteiroNulo(String caminho) {
         BigDecimal numero = numero(caminho);
         return numero == null ? null : Integer.valueOf(numero.intValue());

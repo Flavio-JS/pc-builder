@@ -45,13 +45,6 @@ import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.relatorio.ResumoMontagem;
 import pcbuilder.servico.MontagemGuiada;
 
-/**
- * Testes da HU-011: troca de peca a partir do resumo, remocao da GPU opcional e
- * revalidacao da montagem inteira.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.TrocaPecaTeste}.</p>
- */
 public final class TrocaPecaTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -59,7 +52,6 @@ public final class TrocaPecaTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private TrocaPecaTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -83,8 +75,6 @@ public final class TrocaPecaTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------------ reabrir/substituir
 
     private static void montagemGuiadaReabreESubstitui() {
         Processador cpu = cpu(Soquete.AM5, true, 100, "1000.00");
@@ -153,8 +143,6 @@ public final class TrocaPecaTeste {
         Assercao.verdadeiro("remover: categoria vazia nao falha",
                 montagem.remover(CategoriaComponente.PLACA_VIDEO).isEmpty());
     }
-
-    // ---------------------------------------------------------- revalidacao
 
     private static void revalidaSoquete() {
         Montagem montagem = montagem(cpu(Soquete.AM5, true, 100, "1000.00"),
@@ -231,8 +219,6 @@ public final class TrocaPecaTeste {
         Assercao.verdadeiro("revalida: motivo do video integrado",
                 invalida.getMotivo().contains("video integrado"));
     }
-
-    // ---------------------------------------------------------- tela / etapas
 
     private static void telaEscolheEtapa() {
         Montagem montagem = montagemCompleta();
@@ -478,8 +464,6 @@ public final class TrocaPecaTeste {
         Assercao.verdadeiro("CPU: cancelar descarta a montagem", paraCancelar.estaVazia());
     }
 
-    // ------------------------------------------------------- menu (integracao)
-
     private static void menuTrocaMemoria() {
         int indiceCpu = indiceCpu(true);
         Processador cpu = cpuDoCatalogo(true);
@@ -593,14 +577,11 @@ public final class TrocaPecaTeste {
                 contar(texto, TelaResumo.TITULO));
     }
 
-    // ---------------------------------------------------------------- auxiliares
-
     private static Montagem montagemCompleta() {
         return montagem(cpu(Soquete.AM5, true, 100, "1000.00"), placa(1, "500.00"),
                 memoria("300.00"), ssd("200.00"), fonte(750, 1, 0, 1, "400.00"));
     }
 
-    /** Soma os precos informados (ignora nulos), como o resumo faz. */
     private static BigDecimal soma(BigDecimal... valores) {
         BigDecimal total = BigDecimal.ZERO;
         for (BigDecimal valor : valores) {
@@ -611,7 +592,6 @@ public final class TrocaPecaTeste {
         return total;
     }
 
-    /** Quantas vezes o trecho aparece no texto. */
     private static int contar(String texto, String trecho) {
         int total = 0;
         int posicao = texto.indexOf(trecho);
@@ -780,12 +760,10 @@ public final class TrocaPecaTeste {
         throw new IllegalStateException("base sem CPU com videoIntegrado=" + videoIntegrado);
     }
 
-    /** Linha extra para o Enter do aviso de selecao. */
     private static String flag(boolean temAviso) {
         return temAviso ? "\n" : "";
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

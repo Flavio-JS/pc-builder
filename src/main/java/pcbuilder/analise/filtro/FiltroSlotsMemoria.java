@@ -10,16 +10,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>C03</strong> (parte dura) - quantidade de pentes e capacidade total.
- *
- * <p>O kit e ocultado quando ocupa mais pentes do que a placa tem, ou quando a soma
- * dos pentes passa do limite de memoria da placa-mae <strong>ou</strong> do
- * processador (vale o menor dos dois).</p>
- *
- * <p>A parte "soft" da regra - kit de 1 pente em placa dual channel - nao oculta nada:
- * e um aviso de single channel (HU-004).</p>
- */
 public final class FiltroSlotsMemoria implements RegraFiltro {
 
     @Override

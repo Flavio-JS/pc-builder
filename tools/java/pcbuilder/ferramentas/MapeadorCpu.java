@@ -9,14 +9,6 @@ import pcbuilder.enums.TipoMemoria;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Processador;
 
-/**
- * Converte os registros de {@code open-db/CPU} para o modelo do projeto.
- *
- * <p>So entram processadores de soquetes que o dominio do projeto representa
- * (AM4, AM5, LGA1200, LGA1700, LGA1851) e que aceitam DDR4 ou DDR5. Os campos que
- * o catalogo nao traz (tensao, IMC, pistas PCIe, indices) sao derivados por
- * soquete e normalizados dentro do proprio catalogo.</p>
- */
 final class MapeadorCpu {
 
     private static final Map<String, Soquete> SOQUETES = Map.of(
@@ -28,7 +20,6 @@ final class MapeadorCpu {
             "AM3", Soquete.AM3);
 
     private MapeadorCpu() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {
@@ -224,7 +215,6 @@ final class MapeadorCpu {
         };
     }
 
-    /** Dados derivados de um processador antes de normalizar os indices. */
     private static final class Candidato {
         private String id;
         private String modelo;

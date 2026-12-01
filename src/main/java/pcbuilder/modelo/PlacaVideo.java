@@ -8,7 +8,6 @@ import pcbuilder.enums.FabricanteChip;
 import pcbuilder.enums.Resolucao;
 import pcbuilder.enums.TipoMemoriaVRAM;
 
-/** Placa de video (GPU) - secao 6 do modelo de dados. */
 public final class PlacaVideo extends Componente {
 
     private final FabricanteChip fabricanteChip;
@@ -138,7 +137,6 @@ public final class PlacaVideo extends Componente {
         return campos;
     }
 
-    /** Builder de {@link PlacaVideo}; a categoria ja sai fixa como {@code PLACA_VIDEO}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private FabricanteChip fabricanteChip;

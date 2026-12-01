@@ -13,15 +13,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>L01</strong> - gargalo de CPU em relacao a placa de video.
- *
- * <p>Quando a CPU e mais fraca que a GPU alem da tolerancia da resolucao-alvo, a placa de
- * video nao e usada por completo. E o cenario inverso do saudavel (CPU sobrando) e nao
- * bloqueia nada - apenas avisa que o dinheiro da GPU nao sera todo aproveitado.</p>
- *
- * <p>E a ultima regra da ordem de avaliacao porque depende do conjunto ja validado.</p>
- */
 public final class LimitacaoGargaloCpuGpu implements RegraLimitacao {
 
     @Override

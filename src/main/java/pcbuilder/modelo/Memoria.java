@@ -7,7 +7,6 @@ import java.util.Map;
 import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.enums.TipoMemoria;
 
-/** Memoria RAM - secao 5 do modelo de dados. */
 public final class Memoria extends Componente {
 
     private final TipoMemoria tipo;
@@ -85,17 +84,6 @@ public final class Memoria extends Componente {
         return alturaMm;
     }
 
-    /**
-     * Kit equivalente com mais um pente, para a opcao "adicionar mais um pente".
-     *
-     * <p>So faz sentido para kit de <strong>1 pente</strong>: o novo kit tem 2 pentes,
-     * o dobro da capacidade e o preco estimado como o dobro do kit original (o catalogo
-     * informa o preco do kit, nao do pente). O id e o modelo recebem o sufixo
-     * {@code 2x} para o usuario distinguir as duas opcoes na lista e no resumo.</p>
-     *
-     * @return novo kit com 2 pentes e o dobro do preco
-     * @throws IllegalStateException quando o kit original nao tem exatamente 1 pente
-     */
     public Memoria comPenteAdicional() {
         if (quantidadePentes != 1) {
             throw new IllegalStateException(
@@ -147,7 +135,6 @@ public final class Memoria extends Componente {
         return campos;
     }
 
-    /** Builder de {@link Memoria}; a categoria ja sai fixa como {@code MEMORIA}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private TipoMemoria tipo;

@@ -11,13 +11,6 @@ import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>L11</strong> - pistas PCIe da CPU x GPU + armazenamento NVMe.
- *
- * <p>Quando a soma das pistas das pecas passa do que a CPU oferece, os slots restantes
- * dividem pistas do chipset: o segundo M.2 pode desativar uma porta SATA ou reduzir o
- * slot x16 para x8. O conjunto continua funcionando - e aviso, nunca bloqueio.</p>
- */
 public final class LimitacaoPistasPcie implements RegraLimitacao {
 
     @Override

@@ -18,32 +18,11 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.servico.MontagemGuiada;
 
-/**
- * Etapa 1 da montagem guiada: escolha do processador (HU-002).
- *
- * <p>E a unica etapa sem filtro: nao existe peca anterior para limitar a lista, entao
- * todos os processadores do catalogo aparecem. A escolha e feita <strong>somente pelo
- * numero</strong> da opcao - o usuario leigo nunca digita especificacao tecnica - e
- * nada e escolhido automaticamente.</p>
- *
- * <p>Comandos desta etapa:</p>
- * <ul>
- *   <li>numero da lista - escolhe o processador e guarda na montagem;</li>
- *   <li>{@code [L] Avisos} - rele os avisos de limitacao ja acumulados (HU-004);</li>
- *   <li>{@code [0] Cancelar montagem} - pede confirmacao {@code S/N} e, se confirmado,
- *       descarta a montagem e volta ao menu principal. Ao ser reaberta pelo resumo
- *       (HU-011), a etapa mostra {@code [0] Voltar} e nao descarta nada.</li>
- * </ul>
- */
 public final class EtapaProcessador {
 
-    /** Comando de cancelamento da montagem. */
     public static final String COMANDO_CANCELAR = "0";
-    /** Rodape de comandos da etapa. */
     public static final String RODAPE = "[0] Cancelar montagem";
-    /** Mensagem de entrada que nao e um numero da lista. */
     public static final String MENSAGEM_OPCAO_INVALIDA = "Digite o numero de uma das opcoes.";
-    /** Mensagem de categoria vazia no catalogo. */
     public static final String MENSAGEM_SEM_COMPONENTES = "Nenhum processador cadastrado.";
 
     private final Terminal terminal;
@@ -53,34 +32,16 @@ public final class EtapaProcessador {
     private final AvaliadorLimitacoes avaliador;
     private final boolean aPartirDoResumo;
 
-    /**
-     * @param terminal entrada e saida do programa
-     * @param fluxo montagem em andamento (a CPU escolhida e guardada nela)
-     * @param processadores todos os processadores do catalogo, na ordem da base
-     */
     public EtapaProcessador(Terminal terminal, MontagemGuiada fluxo,
             List<Componente> processadores) {
         this(terminal, fluxo, processadores, new AvaliadorLimitacoes());
     }
 
-    /**
-     * @param terminal entrada e saida do programa
-     * @param fluxo montagem em andamento (a CPU escolhida e guardada nela)
-     * @param processadores todos os processadores do catalogo, na ordem da base
-     * @param avaliador avaliador de limitacoes usado ao selecionar a peca
-     */
     public EtapaProcessador(Terminal terminal, MontagemGuiada fluxo,
             List<Componente> processadores, AvaliadorLimitacoes avaliador) {
         this(terminal, fluxo, processadores, avaliador, false);
     }
 
-    /**
-     * @param terminal entrada e saida do programa
-     * @param fluxo montagem em andamento (a CPU escolhida e guardada nela)
-     * @param processadores todos os processadores do catalogo, na ordem da base
-     * @param avaliador avaliador de limitacoes usado ao selecionar a peca
-     * @param aPartirDoResumo {@code true} quando a etapa foi reaberta pela HU-011
-     */
     public EtapaProcessador(Terminal terminal, MontagemGuiada fluxo,
             List<Componente> processadores, AvaliadorLimitacoes avaliador,
             boolean aPartirDoResumo) {
@@ -95,12 +56,6 @@ public final class EtapaProcessador {
         this.aPartirDoResumo = aPartirDoResumo;
     }
 
-    /**
-     * Exibe a etapa e espera a escolha do usuario ate concluir, cancelar ou descobrir
-     * que a categoria esta vazia.
-     *
-     * @return o que aconteceu, para o menu principal decidir o proximo passo
-     */
     public ResultadoEtapa executar() {
         terminal.limparTela();
         tela.imprimirPecasEscolhidas(fluxo.getMontagem(), fluxo.etapaAtual());
@@ -117,7 +72,6 @@ public final class EtapaProcessador {
 
             Optional<String> entrada = terminal.perguntar(">");
             if (entrada.isEmpty()) {
-                // Entrada encerrada (EOF): nao ha como continuar a montagem.
                 return ResultadoEtapa.CANCELADA;
             }
 
@@ -181,10 +135,6 @@ public final class EtapaProcessador {
         tela.imprimirRodape(aPartirDoResumo ? SelecaoFiltrada.RODAPE_VOLTAR : RODAPE);
     }
 
-    /**
-     * Linha de apoio do processador: nucleos, soquete e se existe video integrado
-     * (o que decide a obrigatoriedade da placa de video na etapa 4).
-     */
     private static String linhaDeApoio(Componente componente) {
         if (!(componente instanceof Processador cpu)) {
             return "";
@@ -193,11 +143,6 @@ public final class EtapaProcessador {
                 + " | video integrado: " + (cpu.isPossuiVideoIntegrado() ? "sim" : "nao");
     }
 
-    /**
-     * Converte o texto digitado em um componente da lista.
-     *
-     * @return o componente escolhido, ou vazio quando o texto nao e um numero valido
-     */
     private Optional<Componente> escolher(String comando) {
         int numero;
         try {
@@ -227,12 +172,6 @@ public final class EtapaProcessador {
         }
     }
 
-    /**
-     * Pede a confirmacao {@code S/N} do cancelamento e descarta a montagem quando o
-     * usuario confirma.
-     *
-     * @return {@code true} quando a montagem foi cancelada
-     */
     private boolean confirmarCancelamento() {
         if (!terminal.confirmar("Cancelar a montagem?")) {
             return false;

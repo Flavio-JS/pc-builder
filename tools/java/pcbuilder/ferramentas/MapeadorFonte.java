@@ -10,14 +10,6 @@ import pcbuilder.enums.PadraoATX;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Fonte;
 
-/**
- * Converte os registros de {@code open-db/PSU} para o modelo do projeto.
- *
- * <p>O catalogo informa potencia, certificacao, modularidade, comprimento e os
- * conectores. Quando a lista de conectores vem zerada (falha comum), ela e
- * derivada da potencia. A potencia do trilho 12 V, a eficiencia e o padrao ATX
- * tambem sao derivados - ver {@code docs/base-mockada.md}.</p>
- */
 final class MapeadorFonte {
 
     private static final Map<String, Certificado80Plus> CERTIFICACOES = Map.ofEntries(
@@ -31,7 +23,6 @@ final class MapeadorFonte {
             Map.entry("80+ TITANIUM", Certificado80Plus.TITANIUM));
 
     private MapeadorFonte() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {

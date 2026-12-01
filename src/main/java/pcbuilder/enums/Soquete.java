@@ -1,6 +1,5 @@
 package pcbuilder.enums;
 
-/** Soquete fisico da CPU (secao 12 do modelo de dados). */
 public enum Soquete {
 
     AM4,

@@ -33,13 +33,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 import pcbuilder.servico.resumos.ResumoArmazenamento;
 
-/**
- * Testes da HU-008: etapa 5 (armazenamento) com SSD e HD juntos, filtro C04, avisos L10
- * (banda e midia lenta), {@code [M] Ver ocultos} e a mensagem de selecao.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.EtapaArmazenamentoTeste}.</p>
- */
 public final class EtapaArmazenamentoTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -47,7 +40,6 @@ public final class EtapaArmazenamentoTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private EtapaArmazenamentoTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -64,8 +56,6 @@ public final class EtapaArmazenamentoTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------------------ linha de apoio
 
     private static void resumoDaLinhaDeApoio() {
         Armazenamento nvme = armazenamento(TipoMidia.SSD, InterfaceArmazenamento.NVME,
@@ -89,8 +79,6 @@ public final class EtapaArmazenamentoTeste {
         Assercao.iguais("resumo: componente que nao e armazenamento", "",
                 ResumoArmazenamento.linhaDeApoio(cpu(true)));
     }
-
-    // -------------------------------------------------------- C04 (lista unica)
 
     private static void listaUneSsdEHd() {
         Montagem montagem = montagem(cpu(true), placa(2, 4, 4), memoria());
@@ -128,8 +116,6 @@ public final class EtapaArmazenamentoTeste {
         Assercao.verdadeiro("etapa 5: rodape oferece [0] Voltar",
                 texto.contains(EtapaArmazenamento.RODAPE));
     }
-
-    // ------------------------------------------------- C04 (slots e portas)
 
     private static void nvmeOcultoSemSlotM2() {
         Montagem montagem = montagem(cpu(true), placa(0, 4, 4), memoria());
@@ -186,8 +172,6 @@ public final class EtapaArmazenamentoTeste {
                 texto.contains("sem slot M.2 livre") || texto.contains("sem porta SATA livre"));
         Assercao.verdadeiro("C04: oferece [0] Voltar", texto.contains("[0] Voltar"));
     }
-
-    // ---------------------------------------------------------- L10 (avisos)
 
     private static void avisoDeBandaDoSlot() {
         Montagem montagem = montagem(cpu(true), placa(1, 3, 4), memoria());
@@ -272,8 +256,6 @@ public final class EtapaArmazenamentoTeste {
                                 && limitacao.getConsequencia().contains("SSD SATA")));
     }
 
-    // ------------------------------------------------------- fluxo pelo menu
-
     private static void menuEscolheArmazenamento() {
         int indiceCpu = indiceCpu(true);
         Processador cpu = cpuDoCatalogo(true);
@@ -308,8 +290,6 @@ public final class EtapaArmazenamentoTeste {
         Assercao.verdadeiro("menu: avanca para a etapa 6",
                 texto.contains("=== Etapa 6 de 6 - Fonte (obrigatorio) ==="));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu(boolean videoIntegrado) {
         return Processador.builder()
@@ -443,7 +423,6 @@ public final class EtapaArmazenamentoTeste {
         throw new IllegalStateException("base sem CPU com videoIntegrado=" + videoIntegrado);
     }
 
-    /** Linha de apoio do alvo, com as colunas alinhadas como na tela. */
     private static String apoioAlinhado(ListaFiltrada lista, Componente alvo) {
         int indice = lista.getCompativeis().indexOf(alvo);
         List<String> apoios = lista.getCompativeis().stream()
@@ -460,7 +439,6 @@ public final class EtapaArmazenamentoTeste {
         return "";
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

@@ -10,17 +10,6 @@ import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 
-/**
- * Alerta <strong>L10</strong> (informativo) - midia lenta em relacao ao SSD NVMe.
- *
- * <p>Um HD mecanico ou um SSD SATA encaixa e funciona, mas e bem mais lento que um SSD
- * NVMe. O aviso existe para o usuario leigo saber a diferenca antes de escolher - nao
- * bloqueia nada e nao altera o filtro C04.</p>
- *
- * <p>Compartilha o id {@code L10} com a perda de banda do slot; o
- * {@code campoComparado} distingue os dois ({@code tipoMidia} x
- * {@code leituraSequencialMBs}).</p>
- */
 public final class LimitacaoMidiaLenta implements RegraLimitacao {
 
     @Override

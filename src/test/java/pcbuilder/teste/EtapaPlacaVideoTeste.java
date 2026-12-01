@@ -32,14 +32,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 import pcbuilder.servico.resumos.ResumoPlacaVideo;
 
-/**
- * Testes da HU-007: etapa 4 (placa de video) condicional ao video integrado da CPU,
- * filtro C05, avisos L05/L07, {@code [0] Pular}/{@code [0] Voltar} e a mensagem de
- * selecao.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.EtapaPlacaVideoTeste}.</p>
- */
 public final class EtapaPlacaVideoTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -47,7 +39,6 @@ public final class EtapaPlacaVideoTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private EtapaPlacaVideoTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -64,8 +55,6 @@ public final class EtapaPlacaVideoTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------- C06 (etapa condicional)
 
     private static void obrigatoriedadeDaEtapa() {
         Montagem comVideo = montagem(cpu(true));
@@ -86,8 +75,6 @@ public final class EtapaPlacaVideoTeste {
             }
         }
     }
-
-    // ------------------------------------------------------------ linha de apoio
 
     private static void resumoDaLinhaDeApoio() {
         PlacaVideo gpu = PlacaVideo.builder()
@@ -120,8 +107,6 @@ public final class EtapaPlacaVideoTeste {
         Assercao.iguais("resumo: componente que nao e GPU", "",
                 ResumoPlacaVideo.linhaDeApoio(cpu(true)));
     }
-
-    // ----------------------------------------------------- pular / voltar (tela)
 
     private static void etapaOpcionalPula() {
         Montagem montagem = montagem(cpu(true), placa(4, 1, 16));
@@ -199,8 +184,6 @@ public final class EtapaPlacaVideoTeste {
                 textoOpcional.contains(EtapaPlacaVideo.MENSAGEM_PULADA));
     }
 
-    // ------------------------------------------------------ L05 / L07 (avisos)
-
     private static void marcaPcieComAviso() {
         Processador cpu = cpu(false);
         PlacaMae placa = placa(3, 1, 16);
@@ -277,8 +260,6 @@ public final class EtapaPlacaVideoTeste {
                         .anyMatch(limitacao -> "L07".equals(limitacao.getRegraId())));
     }
 
-    // ------------------------------------------------------- fluxo pelo menu
-
     private static void menuPulaEtapaOpcional() {
         int indiceCpu = indiceCpu(true);
         Processador cpu = cpuDoCatalogo(true);
@@ -304,8 +285,6 @@ public final class EtapaPlacaVideoTeste {
         Assercao.verdadeiro("menu: avanca para a etapa 5",
                 texto.contains("=== Etapa 5 de 6 - Armazenamento (obrigatorio) ==="));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu(boolean videoIntegrado) {
         return Processador.builder()
@@ -391,7 +370,6 @@ public final class EtapaPlacaVideoTeste {
         throw new IllegalStateException("base sem CPU com videoIntegrado=" + videoIntegrado);
     }
 
-    /** Linha de apoio do alvo, com as colunas alinhadas como na tela. */
     private static String apoioAlinhado(ListaFiltrada lista, Componente alvo) {
         int indice = lista.getCompativeis().indexOf(alvo);
         List<String> apoios = lista.getCompativeis().stream()
@@ -408,7 +386,6 @@ public final class EtapaPlacaVideoTeste {
         return "";
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

@@ -10,15 +10,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>C12</strong> - memoria ECC precisa de suporte da placa e da CPU.
- *
- * <p>Um modulo ECC so entra na lista quando a placa-mae <strong>e</strong> o
- * processador declaram suporte a ECC; caso contrario ele e ocultado, porque a memoria
- * nao funciona no modo de correcao de erros (ou simplesmente nao inicializa).</p>
- *
- * <p>Memoria comum (sem ECC) nunca e ocultada por esta regra.</p>
- */
 public final class FiltroMemoriaECC implements RegraFiltro {
 
     @Override

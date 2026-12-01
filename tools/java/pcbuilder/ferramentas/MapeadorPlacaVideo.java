@@ -12,14 +12,6 @@ import pcbuilder.enums.TipoMemoriaVRAM;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.PlacaVideo;
 
-/**
- * Converte os registros de {@code open-db/GPU} para o modelo do projeto.
- *
- * <p>O catalogo informa VRAM, TDP, dimensoes e (em parte dos registros) os
- * conectores de energia. Quando os conectores vem zerados eles sao derivados do
- * TDP; o pico transiente, a fonte recomendada e o indice de desempenho tambem sao
- * calculados - ver {@code docs/base-mockada.md}.</p>
- */
 final class MapeadorPlacaVideo {
 
     private static final Pattern LANES = Pattern.compile("x(\\d+)");
@@ -27,7 +19,6 @@ final class MapeadorPlacaVideo {
     private static final Pattern RAY_TRACING = Pattern.compile("(?i)(RTX|Radeon RX (6|7|9)|Arc)");
 
     private MapeadorPlacaVideo() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {
@@ -165,7 +156,6 @@ final class MapeadorPlacaVideo {
         };
     }
 
-    /** {versao PCIe, pistas} a partir de "PCIe 4.0 x16" (versao 4 e 16 pistas no padrao). */
     private static int[] pcie(String interfacePcie) {
         int versao = 4;
         int pistas = 16;
@@ -189,7 +179,6 @@ final class MapeadorPlacaVideo {
         return tdp >= 150 ? 250 : 200;
     }
 
-    /** Dados derivados de uma placa de video antes de normalizar o indice. */
     private static final class Candidato {
         private String id;
         private String modelo;

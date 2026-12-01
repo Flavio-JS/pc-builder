@@ -6,13 +6,6 @@ import java.util.List;
 import pcbuilder.enums.NivelProblema;
 import pcbuilder.modelo.Componente;
 
-/**
- * Resultado da carga da base mockada (HU-001).
- *
- * <p>Reune os registros avaliados, os que passaram (sem {@code ERRO}) e a lista de
- * problemas. A validacao devolve este objeto em vez de encerrar o programa, o que
- * permite testar a carga sem {@code System.exit}.</p>
- */
 public final class ResultadoValidacao {
 
     private final List<Componente> registros;
@@ -26,12 +19,10 @@ public final class ResultadoValidacao {
         this.problemas = List.copyOf(problemas);
     }
 
-    /** Todos os registros que a carga tentou carregar. */
     public List<Componente> getRegistros() {
         return registros;
     }
 
-    /** Registros sem nenhum problema de nivel {@code ERRO} - vao para o catalogo. */
     public List<Componente> getRegistrosValidos() {
         return registrosValidos;
     }
@@ -84,10 +75,6 @@ public final class ResultadoValidacao {
         return getTotalErros() > 0;
     }
 
-    /**
-     * Linha de resumo exigida pela HU-001, por exemplo:
-     * {@code Base carregada: 17230 componentes, 0 erro(s), 0 aviso(s).}
-     */
     public String resumo() {
         return "Base carregada: " + getTotalRegistros() + " componentes, "
                 + getTotalErros() + " erro(s), " + getTotalAvisos() + " aviso(s).";

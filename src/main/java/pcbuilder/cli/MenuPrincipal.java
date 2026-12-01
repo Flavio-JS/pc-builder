@@ -18,31 +18,13 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.relatorio.ResumoMontagem;
 import pcbuilder.servico.MontagemGuiada;
 
-/**
- * Menu principal da aplicacao: unica porta de entrada do fluxo guiado (secao 2.1 das
- * historias de usuario).
- *
- * <p>Opcoes: {@code [1] Montar PC (guiado)} e {@code [0] Sair}. Cada {@code [1]} cria
- * uma {@link MontagemGuiada} nova com montagem vazia e entra na etapa 1. Quando o
- * usuario sai do fluxo (cancelou ou a base nao tem a categoria), o menu volta a
- * aparecer.</p>
- *
- * <p>As seis etapas ja existem (HU-002 a HU-009). Ao concluir a etapa 6 o programa mostra
- * o resumo com pecas, precos e avisos (HU-010) e oferece {@code [N] Nova montagem},
- * {@code [T] Trocar uma peca} e {@code [0] Sair}.</p>
- */
 public final class MenuPrincipal {
 
-    /** Codigo de saida de uma execucao normal. */
     public static final int SAIDA_SUCESSO = 0;
 
-    /** Opcao que inicia o fluxo guiado. */
     public static final String OPCAO_MONTAR = "1";
-    /** Opcao que encerra o programa. */
     public static final String OPCAO_SAIR = "0";
-    /** Menu impresso a cada volta do laco. */
     public static final String MENU = "[1] Montar PC (guiado)   [0] Sair";
-    /** Mensagem de opcao fora do menu. */
     public static final String MENSAGEM_OPCAO_INVALIDA = "Digite o numero de uma das opcoes.";
 
     private final CatalogoMock catalogo;
@@ -50,20 +32,10 @@ public final class MenuPrincipal {
     private final FiltroEtapa filtro;
     private final AvaliadorLimitacoes avaliador = new AvaliadorLimitacoes();
 
-    /**
-     * @param catalogo base carregada uma unica vez pela aplicacao
-     * @param terminal entrada e saida do programa
-     */
     public MenuPrincipal(CatalogoMock catalogo, Terminal terminal) {
         this(catalogo, terminal, false);
     }
 
-    /**
-     * @param catalogo base carregada uma unica vez pela aplicacao
-     * @param terminal entrada e saida do programa
-     * @param explicarFiltro quando {@code true}, cada item oculto tambem vai para o
-     *        {@code stderr} ({@code --explicar-filtro})
-     */
     public MenuPrincipal(CatalogoMock catalogo, Terminal terminal, boolean explicarFiltro) {
         this.catalogo = catalogo;
         this.terminal = terminal;
@@ -72,11 +44,6 @@ public final class MenuPrincipal {
                 : new FiltroEtapa(catalogo);
     }
 
-    /**
-     * Mostra o menu e processa as opcoes ate o usuario sair (ou a entrada terminar).
-     *
-     * @return {@link #SAIDA_SUCESSO}
-     */
     public int executar() {
         while (true) {
             imprimirMenu();
@@ -104,15 +71,6 @@ public final class MenuPrincipal {
         terminal.linha(MENU);
     }
 
-    /**
-     * Executa uma montagem completa e mostra o resumo.
-     *
-     * <p>{@code [T] Trocar uma peca} reabre uma etapa preservando as demais;
-     * {@code [N] Nova montagem} recomeca com uma montagem vazia; {@code [0] Sair}
-     * encerra a aplicacao.</p>
-     *
-     * @return {@code true} quando o usuario escolheu sair no resumo
-     */
     private boolean montarPc() {
         terminal.linhaEmBranco();
         while (true) {
@@ -142,12 +100,6 @@ public final class MenuPrincipal {
         }
     }
 
-    /**
-     * Executa as seis etapas do fluxo.
-     *
-     * @param fluxo montagem em andamento
-     * @return {@code false} quando o usuario cancelou a montagem
-     */
     private boolean executarEtapas(MontagemGuiada fluxo) {
         while (!fluxo.concluir()) {
             ResultadoEtapa resultado = executarEtapa(fluxo, false);
@@ -164,13 +116,6 @@ public final class MenuPrincipal {
         return true;
     }
 
-    /**
-     * Executa a tela da etapa atual.
-     *
-     * @param fluxo montagem em andamento
-     * @param aPartirDoResumo {@code true} quando a etapa foi reaberta pelo resumo
-     * @return o resultado informado pela tela
-     */
     private ResultadoEtapa executarEtapa(MontagemGuiada fluxo, boolean aPartirDoResumo) {
         CategoriaComponente categoria = fluxo.categoriaAtual();
         switch (categoria) {
@@ -194,15 +139,6 @@ public final class MenuPrincipal {
         }
     }
 
-    /**
-     * Troca uma peca a partir do resumo (HU-011).
-     *
-     * <p>Reabre a etapa escolhida, preserva as demais pecas e, se a troca invalidar
-     * outra etapa, mostra a mensagem e leva o usuario direto a ela. O resumo e
-     * recalculado por quem chamou.</p>
-     *
-     * @param fluxo montagem completa em andamento
-     */
     private void trocarPeca(MontagemGuiada fluxo) {
         TelaResumo tela = new TelaResumo(terminal);
         int etapa = tela.escolherEtapa(new ResumoMontagem(fluxo.getMontagem()));

@@ -8,12 +8,6 @@ import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.enums.Soquete;
 import pcbuilder.enums.TipoMemoria;
 
-/**
- * Processador (CPU) - secao 3 do modelo de dados.
- *
- * <p>Guarda apenas dados atomicos: nada de "4x slots DDR5" em um campo so, nada de
- * valor calculado (potencia, gargalo) gravado no objeto.</p>
- */
 public final class Processador extends Componente {
 
     private final Soquete soquete;
@@ -171,7 +165,6 @@ public final class Processador extends Componente {
         return campos;
     }
 
-    /** Builder de {@link Processador}; a categoria ja sai fixa como {@code CPU}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private Soquete soquete;

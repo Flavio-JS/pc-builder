@@ -3,11 +3,6 @@ package pcbuilder.ferramentas;
 import java.util.Map;
 import java.util.TreeMap;
 
-/**
- * Contadores da conversao: quantos registros entraram e por que os demais foram
- * ignorados. O resumo e impresso no console e copiado para
- * {@code docs/base-mockada.md}.
- */
 final class Estatisticas {
 
     private final Map<String, Integer> incluidos = new TreeMap<>();

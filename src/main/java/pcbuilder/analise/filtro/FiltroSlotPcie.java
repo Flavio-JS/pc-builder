@@ -9,15 +9,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 
-/**
- * Regra <strong>C05</strong> (parte dura) - placa de video x slot x16.
- *
- * <p>A GPU precisa de um slot x16 livre e de pistas suficientes. Sem slot, ou com um
- * slot menor do que a placa usa, ela e ocultada.</p>
- *
- * <p>PCIe 5.0 em slot 4.0 <strong>nao</strong> e incompativel (o padrao e compativel
- * para tras): a perda de banda e um aviso de L05 (HU-004).</p>
- */
 public final class FiltroSlotPcie implements RegraFiltro {
 
     @Override

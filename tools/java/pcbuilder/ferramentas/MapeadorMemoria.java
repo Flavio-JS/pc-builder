@@ -8,17 +8,9 @@ import pcbuilder.enums.TipoMemoria;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Memoria;
 
-/**
- * Converte os registros de {@code open-db/RAM} para o modelo do projeto.
- *
- * <p>O catalogo traz tipo, velocidade, latencia, numero de pentes e capacidade; a
- * tensao, o valor JEDEC e a altura do pente sao derivados (1.35 V, JEDEC do tipo e
- * 44 mm com dissipador / 34 mm sem).</p>
- */
 final class MapeadorMemoria {
 
     private MapeadorMemoria() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {

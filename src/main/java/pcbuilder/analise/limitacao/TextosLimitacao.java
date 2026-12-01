@@ -16,44 +16,17 @@ import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
-/**
- * Frases em linguagem simples de cada limitacao (HU-004).
- *
- * <p>O usuario leigo nunca deve ler jargao solto: cada consequencia explica o que
- * acontece na pratica ("vai rodar a 6000 MT/s", "a maquina pode desligar sob carga") e
- * sempre termina lembrando que <strong>a escolha continua valida</strong>. Os textos sao
- * ASCII de proposito, porque o console do Windows trabalha em CP850.</p>
- *
- * <p>Este e o unico lugar que monta o bloco de notificacao - a CLI so imprime as linhas
- * devolvidas por {@link #linhas(Limitacao)}.</p>
- */
 public final class TextosLimitacao {
 
-    /** Frase de encerramento obrigatoria de toda notificacao de limitacao. */
     public static final String ESCOLHA_VALIDA = "A escolha continua valida.";
-    /** Texto usado quando falta um dado para a regra rodar (so com --detalhar-limitacoes). */
     public static final String SEM_DADOS = "Sem dados para calcular";
 
     private static final String MARCADOR = "[!]";
     private static final String IDENTACAO = "    ";
 
     private TextosLimitacao() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
-    /**
-     * Bloco de notificacao da limitacao, pronto para impressao.
-     *
-     * <p>Formato da secao 2.3 das historias de usuario:</p>
-     * <pre>
-     * [!] AVISO - &lt;limitante&gt; limita &lt;afetado&gt;:
-     *     &lt;campo&gt;: &lt;valor do novo&gt; &gt; &lt;valor suportado&gt; (&lt;consequencia&gt;)
-     *     A escolha continua valida.
-     * </pre>
-     *
-     * @param limitacao limitacao detectada
-     * @return as linhas do bloco, na ordem de exibicao
-     */
     public static List<String> linhas(Limitacao limitacao) {
         List<String> linhas = new ArrayList<>();
         linhas.add(cabecalho(limitacao));
@@ -62,7 +35,6 @@ public final class TextosLimitacao {
         return linhas;
     }
 
-    /** Nome exibido do componente: fabricante + modelo (como na lista da etapa). */
     public static String nome(Componente componente) {
         if (componente == null) {
             return "?";
@@ -74,12 +46,10 @@ public final class TextosLimitacao {
         return fabricante + " " + componente.getModelo();
     }
 
-    /** Percentual com sinal de aproximacao e sem casas decimais ({@code ~25%}). */
     public static String percentual(double valor) {
         return String.format(Locale.ROOT, "~%.0f%%", valor);
     }
 
-    /** Percentual sem o til, para limites exatos ({@code 80%}). */
     public static String percentualExato(double valor) {
         return String.format(Locale.ROOT, "%.0f%%", valor);
     }
@@ -110,9 +80,6 @@ public final class TextosLimitacao {
         return valor == null || valor.isBlank() ? "--" : valor;
     }
 
-    // ------------------------------------------------- consequencias por regra
-
-    /** L02: uso do VRM acima do limite. */
     public static String vrm(PlacaMae placaMae, Processador cpu, double uso, int limite) {
         return "o VRM da placa-mae " + nome(placaMae) + " trabalha a "
                 + percentual(uso) + " da capacidade para alimentar o " + nome(cpu)
@@ -120,15 +87,6 @@ public final class TextosLimitacao {
                 + " para se proteger do calor.";
     }
 
-    /**
-     * Uma linha curta para o bloco de avisos do resumo (HU-010).
-     *
-     * <p>Formato: {@code [!] <peca afetada>: <campo> <valor novo> > <valor suportado>}.
-     * Nao repete a consequencia completa - o resumo precisa ser curto.</p>
-     *
-     * @param limitacao aviso acumulado
-     * @return a linha pronta para impressao
-     */
     public static String resumo(Limitacao limitacao) {
         String campo = limitacao.getCampoComparado() == null
                 ? ""
@@ -141,7 +99,6 @@ public final class TextosLimitacao {
                 + valorOuTraco(limitacao.getValorSuportado());
     }
 
-    /** C02: o perfil EXPO/XMP do kit nao e suportado pela placa-mae. */
     public static String expo(Memoria memoria, PlacaMae placaMae) {
         Integer jedec = memoria.getFrequenciaJEDECBaseMTs();
         return "esta memoria foi feita para o perfil " + perfis(memoria)
@@ -158,7 +115,6 @@ public final class TextosLimitacao {
         return memoria.isPerfilEXPO() ? "EXPO" : "XMP";
     }
 
-    /** C09: a placa pode precisar de atualizacao de BIOS para a CPU. */
     public static String bios(PlacaMae placaMae, Processador cpu) {
         String detalhe = placaMae.isSuportaAtualizacaoBIOSSemCPU()
                 ? "a placa atualiza a BIOS sem precisar de uma CPU compativel"
@@ -167,7 +123,6 @@ public final class TextosLimitacao {
                 + nome(cpu) + " (" + detalhe + ").";
     }
 
-    /** L04: a memoria roda abaixo da frequencia anunciada. */
     public static String frequenciaMemoria(Componente limitante, Memoria memoria,
             int frequenciaEfetiva, double perda) {
         return rotulo(limitante) + " suporta ate " + frequenciaEfetiva + " MT/s."
@@ -176,14 +131,12 @@ public final class TextosLimitacao {
                 + " da frequencia.";
     }
 
-    /** L04: kit de poucos pentes em placa com mais canais. */
     public static String singleChannel(Memoria memoria, int canais) {
         return "este kit tem " + memoria.getQuantidadePentes() + " pente(s) e a configuracao"
                 + " oferece " + canais + " canais: em single channel a banda de memoria cai"
                 + " cerca de metade.";
     }
 
-    /** L05: GPU de geracao maior que o slot x16 da placa. */
     public static String pcieGpu(PlacaMae placaMae, PlacaVideo gpu, double perda) {
         int pistasSlot = CalculadoraPcie.pistasEfetivas(gpu.getPistasPCIe(),
                 placaMae.getPistasSlotPCIe16());
@@ -195,7 +148,6 @@ public final class TextosLimitacao {
                 + " (a placa funciona, so nao no maximo).";
     }
 
-    /** L06: pico de energia da GPU acima do trilho de 12 V da fonte. */
     public static String transienteFonte(Fonte fonte, PlacaVideo gpu) {
         return "a placa de video " + nome(gpu) + " tem picos de "
                 + gpu.getPicoTransienteWatts() + " W, acima dos "
@@ -203,7 +155,6 @@ public final class TextosLimitacao {
                 + nome(fonte) + ": a maquina pode desligar sob carga.";
     }
 
-    /** L07: VRAM abaixo do recomendado para a resolucao-alvo. */
     public static String vram(PlacaVideo gpu, int minimoGB) {
         String resolucao = gpu.getResolucaoAlvo() == null
                 ? "a resolucao alvo"
@@ -213,14 +164,12 @@ public final class TextosLimitacao {
                 + resolucao + ": jogos podem engasgar e usar texturas reduzidas.";
     }
 
-    /** L09: fonte trabalhando fora da faixa de maior eficiencia. */
     public static String eficienciaFonte(Fonte fonte, double carga) {
         return "a fonte " + nome(fonte) + " vai trabalhar a " + percentual(carga)
                 + " da carga (a faixa mais eficiente e 40-60%): gasta um pouco mais de"
                 + " energia e esquenta mais.";
     }
 
-    /** L10: armazenamento mais rapido que o slot/porta da placa. */
     public static String armazenamento(PlacaMae placaMae, Armazenamento armazenamento,
             String capacidadeSlot, String capacidadeMidia, double perda) {
         return "o slot da placa-mae " + nome(placaMae) + " entrega ate " + capacidadeSlot
@@ -228,7 +177,6 @@ public final class TextosLimitacao {
                 + percentual(perda) + " de velocidade.";
     }
 
-    /** L10 (informativo): HD mecanico ou SSD SATA em relacao ao SSD NVMe. */
     public static String midiaLenta(Armazenamento armazenamento) {
         if (armazenamento.getTipoMidia() == TipoMidia.HDD) {
             return "este HD mecanico funciona, mas e muito mais lento que um SSD NVMe"
@@ -238,7 +186,6 @@ public final class TextosLimitacao {
                 + " (a diferenca aparece no tempo de carregamento do sistema e dos jogos).";
     }
 
-    /** L11: pistas PCIe da CPU insuficientes para GPU + armazenamento. */
     public static String pistasPcie(Processador cpu, int necessarias, int disponiveis) {
         return "o processador " + nome(cpu) + " tem " + disponiveis
                 + " pistas PCIe e a configuracao pede " + necessarias
@@ -246,7 +193,6 @@ public final class TextosLimitacao {
                 + " pode desativar uma porta SATA ou reduzir o slot x16 para x8).";
     }
 
-    /** L01: processador mais fraco que a placa de video. */
     public static String gargaloCpuGpu(Processador cpu, PlacaVideo gpu) {
         String resolucao = gpu.getResolucaoAlvo() == null
                 ? "a resolucao alvo"
@@ -258,7 +204,6 @@ public final class TextosLimitacao {
                 + " (gargalo de CPU).";
     }
 
-    /** Sujeito da frase conforme a categoria da peca limitante. */
     private static String rotulo(Componente componente) {
         CategoriaComponente categoria = componente.getCategoria();
         String artigo;
@@ -279,4 +224,3 @@ public final class TextosLimitacao {
         return artigo + nome(componente);
     }
 }
-

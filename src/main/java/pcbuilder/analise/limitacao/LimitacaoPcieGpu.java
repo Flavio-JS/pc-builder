@@ -13,13 +13,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 
-/**
- * Regra <strong>L05</strong> - placa de video em slot x16 de geracao menor.
- *
- * <p>PCIe e compativel para tras: a GPU de PCIe 5.0 funciona em slot 4.0, so com menos
- * banda. Por isso a placa <strong>nao</strong> e ocultada (quem oculta slot sem pistas
- * suficientes e o filtro C05) - o que se perde vira aviso.</p>
- */
 public final class LimitacaoPcieGpu implements RegraLimitacao {
 
     @Override

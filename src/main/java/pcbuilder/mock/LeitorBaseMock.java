@@ -30,34 +30,17 @@ import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
-/**
- * Le a base de componentes do arquivo {@code base/componentes.json}.
- *
- * <p>O arquivo fica em {@code src/main/resources} (copiado para o classpath na
- * compilacao) e usa exatamente os nomes de campo do modelo de dados. Ele e gerado
- * por {@code scripts/gerar-base.sh} a partir do catalogo OpenDB - ver
- * {@code docs/base-mockada.md}. O programa nunca inventa componentes em tempo de
- * execucao: se o arquivo faltar, a carga falha com mensagem explicativa.</p>
- */
 public final class LeitorBaseMock {
 
-    /** Caminho do arquivo dentro do classpath. */
     public static final String CAMINHO_PADRAO = "/base/componentes.json";
 
     private LeitorBaseMock() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static List<Componente> carregar() {
         return carregar(CAMINHO_PADRAO);
     }
 
-    /**
-     * Le o arquivo JSON e monta os componentes.
-     *
-     * @param caminho caminho no classpath (comeca com "/")
-     * @return lista imutavel, na ordem do arquivo
-     */
     public static List<Componente> carregar(String caminho) {
         String texto;
         try (InputStream entrada = LeitorBaseMock.class.getResourceAsStream(caminho)) {
@@ -96,8 +79,6 @@ public final class LeitorBaseMock {
             default -> null;
         };
     }
-
-    // ------------------------------------------------------------- auxiliares
 
     private static void comuns(Componente.Builder<?> construtor, Object registro) {
         construtor.id(Json.texto(registro, "id"));
@@ -141,13 +122,10 @@ public final class LeitorBaseMock {
             try {
                 tipos.add(TipoMemoria.valueOf(nome));
             } catch (IllegalArgumentException foraDoDominio) {
-                // valor fora do dominio: ignorado (a validacao acusa o registro)
             }
         }
         return tipos.toArray(new TipoMemoria[0]);
     }
-
-    // ---------------------------------------------------------------- classes
 
     private static Processador processador(Object registro) {
         Processador.Builder construtor = Processador.builder();

@@ -33,24 +33,11 @@ import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 
-/**
- * Testes da HU-004: avisos de limitacao (L01, L02, L04-L07, L09-L11).
- *
- * <p>Cobrem o caso obrigatorio (placa de 6000 MT/s x memoria de 8000 MT/s marcada,
- * selecionavel e com "~25%"), o aviso nos dois sentidos (placa escolhida depois da CPU),
- * a ausencia de aviso falso quando falta dado, a renderizacao do {@code [!]} e do bloco
- * com {@code [Enter] para continuar}, o acumulo na {@link Montagem} e o comando
- * {@code [L] Avisos}.</p>
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.LimitacoesTeste}.</p>
- */
 public final class LimitacoesTeste {
 
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private LimitacoesTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -73,8 +60,6 @@ public final class LimitacoesTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------------------ L04 (memoria)
 
     private static void memoriaAcimaDoTetoDaPlaca() {
         Processador cpu = cpu(140, 1.25, 90);
@@ -128,8 +113,6 @@ public final class LimitacoesTeste {
                 AVALIADOR.avaliar(atual, doisPentes).isEmpty());
     }
 
-    // --------------------------------------------------------------- L02 (VRM)
-
     private static void vrmDentroEAcimaDoLimite() {
         Processador cpu = cpu(140, 1.25, 90);
 
@@ -169,8 +152,6 @@ public final class LimitacoesTeste {
         Assercao.iguais("L02: aviso no sentido inverso aponta a CPU", cpu,
                 avisos.get(0).getComponenteAfetado());
     }
-
-    // ------------------------------------------- L06 / L09 (fonte) e dados ausentes
 
     private static void semDadosNaoGeraAvisoFalso() {
         Processador cpu = cpu(100, 1.25, 90);
@@ -222,8 +203,6 @@ public final class LimitacoesTeste {
                         .noneMatch(limitacao -> "L09".equals(limitacao.getRegraId())));
     }
 
-    // ------------------------------------------------- L05 / L07 / L01 (GPU)
-
     private static void pcieDeGeracaoMenor() {
         Processador cpu = cpu(140, 1.25, 90);
         PlacaMae placa = placa(6000, 12, 60, true, 3, 16);
@@ -272,8 +251,6 @@ public final class LimitacoesTeste {
                 AVALIADOR.avaliar(montagem(equilibrada, placa), gpu).stream()
                         .noneMatch(limitacao -> "L01".equals(limitacao.getRegraId())));
     }
-
-    // ------------------------------------------------------ CLI e acumulo (HU-004)
 
     private static void telaMarcaItensComAviso() {
         Processador cpu = cpu(140, 1.25, 90);
@@ -375,8 +352,6 @@ public final class LimitacoesTeste {
         Assercao.verdadeiro("CLI: nenhum aviso acumulado na etapa 1",
                 fluxo.getMontagem().getLimitacoes().isEmpty());
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu(int consumoMaximo, double tensao, int indiceSingle) {
         return Processador.builder()
@@ -507,7 +482,6 @@ public final class LimitacoesTeste {
         return montagem;
     }
 
-    /** Primeiro aviso da regra informada; falha explicita quando a regra nao gerou nada. */
     private static Limitacao aviso(List<Limitacao> avisos, String regraId) {
         return avisos.stream()
                 .filter(aviso -> regraId.equals(aviso.getRegraId()))
@@ -535,7 +509,6 @@ public final class LimitacoesTeste {
         return total;
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

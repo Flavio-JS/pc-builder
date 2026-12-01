@@ -13,13 +13,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>L02</strong> - VRM da placa-mae x processador.
- *
- * <p>A regra vale <strong>nos dois sentidos</strong>: escolher a CPU forte e depois uma
- * placa de VRM apertado gera o mesmo aviso de escolher a placa primeiro. Por isso ela
- * roda quando o candidato e a CPU <em>ou</em> a placa-mae.</p>
- */
 public final class LimitacaoVrm implements RegraLimitacao {
 
     @Override

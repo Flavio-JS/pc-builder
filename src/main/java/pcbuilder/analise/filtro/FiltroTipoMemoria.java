@@ -13,16 +13,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>C02</strong> - tecnologia de memoria (DDR4 x DDR5).
- *
- * <p>A memoria precisa ser do tipo que a placa-mae aceita <strong>e</strong> que o
- * processador suporta. Kits de outro tipo ficam em {@code [M] Ver ocultos} com motivo
- * {@code DDR4 x placa-mae DDR5}.</p>
- *
- * <p>O perfil EXPO/XMP nao entra aqui: memoria do tipo certo roda mesmo sem o perfil
- * (em JEDEC, mais devagar). Essa perda e um aviso de L04, tratado na HU-004.</p>
- */
 public final class FiltroTipoMemoria implements RegraFiltro {
 
     @Override

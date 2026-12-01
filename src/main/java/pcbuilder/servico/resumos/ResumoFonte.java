@@ -7,30 +7,11 @@ import pcbuilder.enums.Certificado80Plus;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Fonte;
 
-/**
- * Linha de apoio da etapa 6 (HU-009): resume a fonte para quem nao sabe o que e selo
- * 80 Plus nem trilho de 12 V.
- *
- * <p>Formato da historia de usuario:</p>
- * <pre>
- * 750 W | 80 Plus Gold | 12V: 744 W | 1x 16-pinos | 2x 8-pinos
- * </pre>
- *
- * <p>Tudo vem dos campos da fonte; a ausencia de selo aparece como
- * {@code sem selo 80 Plus} e a de conectores PCIe como {@code sem conector PCIe}.</p>
- */
 public final class ResumoFonte {
 
     private ResumoFonte() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
-    /**
-     * Linha de apoio exibida ao lado do preco na lista da etapa 6.
-     *
-     * @param componente candidato da etapa (deve ser uma {@link Fonte})
-     * @return o resumo em uma linha; vazio quando o componente nao e fonte
-     */
     public static String linhaDeApoio(Componente componente) {
         if (!(componente instanceof Fonte fonte)) {
             return "";

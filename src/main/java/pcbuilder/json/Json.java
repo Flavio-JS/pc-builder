@@ -7,22 +7,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Leitor e escritor JSON minimo, escrito apenas com a biblioteca padrao do JDK.
- *
- * <p>O projeto nao pode usar biblioteca externa (Jackson, Gson etc.), mas precisa
- * ler a base {@code base/componentes.json} e gerar esse mesmo arquivo a partir do
- * catalogo OpenDB. Esta classe cobre o subconjunto da especificacao JSON que o
- * projeto usa:</p>
- *
- * <ul>
- *   <li>leitura: objeto, array, texto (com escapes e {@code \\uXXXX}), numero,
- *       {@code true}/{@code false} e {@code null};</li>
- *   <li>numeros viram {@link BigDecimal} (nunca {@code double}), para nao perder
- *       precisao em valores como preco e tensao;</li>
- *   <li>escrita compacta, na ordem de insercao das chaves.</li>
- * </ul>
- */
 public final class Json {
 
     private final String texto;
@@ -32,14 +16,6 @@ public final class Json {
         this.texto = texto;
     }
 
-    /**
-     * Converte um texto JSON em estruturas do JDK.
-     *
-     * @param texto conteudo do arquivo
-     * @return {@code Map<String,Object>}, {@code List<Object>}, {@code String},
-     *         {@link BigDecimal}, {@code Boolean} ou {@code null}
-     * @throws IllegalArgumentException quando o texto nao e um JSON valido
-     */
     public static Object ler(String texto) {
         Json leitor = new Json(texto);
         leitor.pularEspacos();
@@ -69,7 +45,7 @@ public final class Json {
 
     private Map<String, Object> lerObjeto() {
         Map<String, Object> objeto = new LinkedHashMap<>();
-        posicao++; // consome '{'
+        posicao++;
         pularEspacos();
         if (!fim() && texto.charAt(posicao) == '}') {
             posicao++;
@@ -94,7 +70,7 @@ public final class Json {
 
     private List<Object> lerLista() {
         List<Object> lista = new ArrayList<>();
-        posicao++; // consome '['
+        posicao++;
         pularEspacos();
         if (!fim() && texto.charAt(posicao) == ']') {
             posicao++;
@@ -199,9 +175,6 @@ public final class Json {
         return new IllegalArgumentException("JSON invalido (" + mensagem + ") na posicao " + posicao);
     }
 
-    // -------------------------------------------------------------- consulta
-
-    /** Valor de um campo de um objeto JSON (ou {@code null}). */
     public static Object valor(Object mapa, String campo) {
         if (!(mapa instanceof Map<?, ?> objeto)) {
             return null;
@@ -209,7 +182,6 @@ public final class Json {
         return objeto.get(campo);
     }
 
-    /** Valor de um caminho aninhado, por exemplo {@code "specifications.tdp"}. */
     public static Object caminho(Object raiz, String caminho) {
         Object atual = raiz;
         for (String parte : caminho.split("\\.")) {
@@ -239,9 +211,6 @@ public final class Json {
         return valor(mapa, campo) instanceof List<?> itens ? new ArrayList<>(itens) : List.of();
     }
 
-    // --------------------------------------------------------------- escrita
-
-    /** Serializa o valor em uma unica linha, sem espacos desnecessarios. */
     public static String escrever(Object valor) {
         StringBuilder saida = new StringBuilder();
         escrever(valor, saida);

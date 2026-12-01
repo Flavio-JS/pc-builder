@@ -30,16 +30,9 @@ import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.relatorio.ResumoMontagem;
 import pcbuilder.relatorio.TabelaResumo;
 
-/**
- * Testes da HU-010: resumo final com pecas, precos, total, avisos e comandos.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.ResumoMontagemTeste}.</p>
- */
 public final class ResumoMontagemTeste {
 
     private ResumoMontagemTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -54,8 +47,6 @@ public final class ResumoMontagemTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------------------- montagem
 
     private static void resumoCompletoSemGpu() {
         Montagem montagem = montagem(cpu(true, "1000.00"), placa("500.00"),
@@ -104,8 +95,6 @@ public final class ResumoMontagemTeste {
                 resumo.getLinhas().get(0).getPrecoFormatado());
     }
 
-    // ------------------------------------------------------------- pendencias
-
     private static void pendenciasDaMontagem() {
         ResumoMontagem comVideo = new ResumoMontagem(montagem(cpu(true, "1000.00")));
         Assercao.falso("pendencias: montagem incompleta", comVideo.completa());
@@ -129,8 +118,6 @@ public final class ResumoMontagemTeste {
                 semVideo.getPendencias().contains(CategoriaComponente.PLACA_VIDEO));
     }
 
-    // ---------------------------------------------------------------- tabela
-
     private static void tabelaEFormatacao() {
         Assercao.iguais("tabela: separador com 100 colunas", 100,
                 TabelaResumo.separador().length());
@@ -153,8 +140,6 @@ public final class ResumoMontagemTeste {
         Assercao.iguais("moeda: numero nulo", FormatadorMoeda.SEM_PRECO,
                 FormatadorMoeda.numero(null));
     }
-
-    // ------------------------------------------------------------- tela
 
     private static void telaDoResumo() {
         Montagem montagem = montagem(cpu(true, "1000.00"), placa("500.00"),
@@ -221,8 +206,6 @@ public final class ResumoMontagemTeste {
         Assercao.verdadeiro("resumo: mensagem de comando invalido",
                 invalida.texto().contains(TelaResumo.MENSAGEM_OPCAO_INVALIDA));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu(boolean videoIntegrado, String preco) {
         return Processador.builder()
@@ -324,7 +307,6 @@ public final class ResumoMontagemTeste {
                 .construir();
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

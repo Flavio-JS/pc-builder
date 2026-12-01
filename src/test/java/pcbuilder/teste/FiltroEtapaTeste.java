@@ -35,16 +35,6 @@ import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
-/**
- * Testes da HU-003: filtro de compatibilidade dura (C01 a C14).
- *
- * <p>Cobrem o encaixe por soquete, tipo/capacidade de memoria, slots de
- * armazenamento e de PCIe, conectores e potencia da fonte, a regra de ECC, a
- * mensagem de "nenhum compativel" e a renderizacao da lista filtrada na CLI.</p>
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.FiltroEtapaTeste}.</p>
- */
 public final class FiltroEtapaTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -63,7 +53,6 @@ public final class FiltroEtapaTeste {
             CATALOGO.porCategoria(CategoriaComponente.FONTE);
 
     private FiltroEtapaTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -89,8 +78,6 @@ public final class FiltroEtapaTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // ------------------------------------------------------------ C01 (soquete)
 
     private static void cpuAm5SoListaPlacasAm5() {
         Processador cpu = cpuAm5();
@@ -120,8 +107,6 @@ public final class FiltroEtapaTeste {
         Assercao.verdadeiro("C01: mesma soquete nao e ocultada",
                 new FiltroSoquete().motivoIncompatibilidade(montagem, placaAm5).isEmpty());
     }
-
-    // -------------------------------------------------- C02/C03/C12 (memoria)
 
     private static void placaDdr5SoListaMemoriasDdr5() {
         Processador cpu = cpuAm5();
@@ -244,8 +229,6 @@ public final class FiltroEtapaTeste {
                         .isPresent());
     }
 
-    // ---------------------------------------------- C04 (slots de armazenamento)
-
     private static void armazenamentoSemSlot() {
         Processador cpu = cpuAm5();
         PlacaMae placa = PlacaMae.builder()
@@ -277,8 +260,6 @@ public final class FiltroEtapaTeste {
                         .allMatch(oculto -> oculto.getMotivo().contains("porta SATA")));
         Assercao.iguais("C04: nada some da base", ARMAZENAMENTOS.size(), lista.getTotalOriginal());
     }
-
-    // ---------------------------------------------------- C05 (slot x16 da GPU)
 
     private static void gpuSemSlotX16() {
         Processador cpu = cpuAm5();
@@ -327,8 +308,6 @@ public final class FiltroEtapaTeste {
                 slotCurtoLista.getOcultos().stream()
                         .anyMatch(oculto -> oculto.getMotivo().contains("pistas x slot x4")));
     }
-
-    // ------------------------------------------------------ C10 (conectores)
 
     private static void gpu16PinosOcultaFontesSemConector() {
         Processador cpu = cpuAm5();
@@ -397,8 +376,6 @@ public final class FiltroEtapaTeste {
                 !lista.getCompativeis().isEmpty());
     }
 
-    // ------------------------------------------------- C14 (potencia da fonte)
-
     private static void fonteFracaEOcultada() {
         Processador cpu = Processador.builder()
                 .id("cpu-teste-500w")
@@ -433,8 +410,6 @@ public final class FiltroEtapaTeste {
                         .anyMatch(oculto -> oculto.getMotivo().contains("com margem de 40%")));
         Assercao.verdadeiro("C14: existe fonte suficiente", !lista.getCompativeis().isEmpty());
     }
-
-    // ------------------------------------------- C12 (ECC) e C06 (video integrado)
 
     private static void memoriaEcc() {
         Processador cpu = Processador.builder()
@@ -511,8 +486,6 @@ public final class FiltroEtapaTeste {
                         .isEmpty());
     }
 
-    // ---------------------------------------- lista vazia e depuracao do filtro
-
     private static void nenhumCompativel() {
         Processador cpuAm3 = Processador.builder()
                 .id("cpu-teste-am3")
@@ -545,8 +518,6 @@ public final class FiltroEtapaTeste {
         Assercao.verdadeiro("explicar filtro: linha identifica o componente",
                 linhas.get(0).contains(lista.getOcultos().get(0).getComponente().getModelo()));
     }
-
-    // -------------------------------------------------- CLI: lista filtrada
 
     private static void telaListaFiltrada() {
         Componente primeira = CPUS.get(0);
@@ -628,8 +599,6 @@ public final class FiltroEtapaTeste {
                 saidaSemOcultos.texto().contains(TelaEtapa.RODAPE_OCULTOS));
     }
 
-    // ------------------------------------------------------------ consumo (L06)
-
     private static void calculoDoConsumo() {
         Montagem montagem = new Montagem();
         montagem.adicionar(cpuComConsumo(140));
@@ -657,8 +626,6 @@ public final class FiltroEtapaTeste {
         Assercao.iguais("consumo: reserva entra uma unica vez", 150,
                 CalculadoraConsumo.consumoTotalSistemaWatts(soCpu));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpuAm5() {
         return CPUS.stream().map(Processador.class::cast)
@@ -696,7 +663,6 @@ public final class FiltroEtapaTeste {
         return montagem;
     }
 
-    /** Quantas vezes o trecho aparece no texto. */
     private static int contar(String texto, String trecho) {
         int total = 0;
         int posicao = texto.indexOf(trecho);
@@ -707,7 +673,6 @@ public final class FiltroEtapaTeste {
         return total;
     }
 
-    /** Terminal com a saida capturada em memoria (os testes nao digitam nada). */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

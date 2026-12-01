@@ -12,13 +12,6 @@ import pcbuilder.modelo.Fonte;
 import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 
-/**
- * Regra <strong>L09</strong> - eficiencia da fonte.
- *
- * <p>A fonte entrega com melhor eficiencia entre 40% e 60% da carga. Uma fonte de 1000 W
- * para um PC de 400 W funciona, mas trabalha longe do ponto eficiente: gasta um pouco
- * mais e esquenta mais. Nunca bloqueia - a potencia minima ja e filtrada pela C14.</p>
- */
 public final class LimitacaoEficienciaFonte implements RegraLimitacao {
 
     @Override

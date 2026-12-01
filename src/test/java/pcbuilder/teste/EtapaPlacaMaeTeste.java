@@ -30,13 +30,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 import pcbuilder.servico.resumos.ResumoPlacaMae;
 
-/**
- * Testes da HU-005: etapa 2 (placa-mae) com filtro por soquete, avisos de VRM/BIOS,
- * {@code [M] Ver ocultos}, {@code [0] Voltar} e recalculo do filtro ao trocar a CPU.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.EtapaPlacaMaeTeste}.</p>
- */
 public final class EtapaPlacaMaeTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -44,7 +37,6 @@ public final class EtapaPlacaMaeTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private EtapaPlacaMaeTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -62,8 +54,6 @@ public final class EtapaPlacaMaeTeste {
         System.exit(Assercao.concluir());
     }
 
-    // -------------------------------------------------------------- linha de apoio
-
     private static void resumoDaLinhaDeApoio() {
         PlacaMae placa = placa(Chipset.B650, Soquete.AM5, true);
         Assercao.iguais("resumo: linha de apoio da etapa 2",
@@ -72,8 +62,6 @@ public final class EtapaPlacaMaeTeste {
         Assercao.iguais("resumo: componente que nao e placa-mae", "",
                 ResumoPlacaMae.linhaDeApoio(cpu(Soquete.AM5, null, 100)));
     }
-
-    // ----------------------------------------------------------------- C09 (BIOS)
 
     private static void biosPodeExigirAtualizacao() {
         Processador cpuNova = cpu(Soquete.AM5, 2024, 100);
@@ -115,8 +103,6 @@ public final class EtapaPlacaMaeTeste {
                         placa(Chipset.B760, Soquete.LGA1700, false)).stream()
                         .noneMatch(limitacao -> "C09".equals(limitacao.getRegraId())));
     }
-
-    // ------------------------------------------------------------- etapa 2 (tela)
 
     private static void etapaEscolhePlacaFiltrada() {
         Processador cpu = cpuDoCatalogo(Soquete.AM5);
@@ -231,8 +217,6 @@ public final class EtapaPlacaMaeTeste {
                         .anyMatch(limitacao -> "L02".equals(limitacao.getRegraId())));
     }
 
-    // --------------------------------------------- voltar / trocar CPU / menu
-
     private static void trocarCpuReaplicaFiltro() {
         Processador am5 = cpu(Soquete.AM5, null, 100);
         Montagem montagem = montagem(am5);
@@ -287,8 +271,6 @@ public final class EtapaPlacaMaeTeste {
         Assercao.verdadeiro("menu: avanca para a etapa 3",
                 texto.contains("=== Etapa 3 de 6 - Memoria (obrigatorio) ==="));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpuDoCatalogo(Soquete soquete) {
         return CATALOGO.porCategoria(CategoriaComponente.CPU).stream()
@@ -369,7 +351,6 @@ public final class EtapaPlacaMaeTeste {
         return fluxo;
     }
 
-    /** Primeiro aviso da regra informada; falha explicita quando a regra nao gerou nada. */
     private static Limitacao aviso(List<Limitacao> avisos, String regraId) {
         return avisos.stream()
                 .filter(limitacao -> regraId.equals(limitacao.getRegraId()))
@@ -378,7 +359,6 @@ public final class EtapaPlacaMaeTeste {
                         + " nao gerou aviso. Avisos: " + avisos));
     }
 
-    /** Linha de apoio do primeiro compativel, com as colunas alinhadas como na tela. */
     private static String apoioAlinhado(ListaFiltrada lista) {
         List<String> apoios = lista.getCompativeis().stream()
                 .map(ResumoPlacaMae::linhaDeApoio).toList();
@@ -394,7 +374,6 @@ public final class EtapaPlacaMaeTeste {
         return "";
     }
 
-    /** Quantas vezes o trecho aparece no texto. */
     private static int contar(String texto, String trecho) {
         int total = 0;
         int posicao = texto.indexOf(trecho);
@@ -405,7 +384,6 @@ public final class EtapaPlacaMaeTeste {
         return total;
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

@@ -10,16 +10,6 @@ import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 
-/**
- * Regra <strong>C04</strong> - armazenamento x slots da placa-mae.
- *
- * <p>SSD NVMe precisa de pelo menos um slot M.2; SSD/HD SATA precisa de pelo menos uma
- * porta SATA. Quem nao tem o encaixe fica em {@code [M] Ver ocultos}.</p>
- *
- * <p>A montagem guarda no maximo um armazenamento por vez e o candidato substitui o
- * anterior, por isso a conta olha a capacidade total da placa e nao desconta a peca
- * ja escolhida.</p>
- */
 public final class FiltroSlotArmazenamento implements RegraFiltro {
 
     @Override

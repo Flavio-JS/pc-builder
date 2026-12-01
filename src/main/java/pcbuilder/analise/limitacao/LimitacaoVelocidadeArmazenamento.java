@@ -14,13 +14,6 @@ import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 
-/**
- * Regra <strong>L10</strong> - armazenamento x geracao do slot/porta.
- *
- * <p>Um SSD NVMe PCIe 4.0 em slot M.2 3.0 funciona, mas entrega cerca de metade da
- * velocidade; um SSD SATA mais rapido que a porta tambem perde. E aviso, nunca
- * bloqueio - o bloqueio de "sem slot nenhum" e a C04 (HU-003).</p>
- */
 public final class LimitacaoVelocidadeArmazenamento implements RegraLimitacao {
 
     @Override

@@ -13,17 +13,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Alerta <strong>C09</strong> - BIOS minima para a CPU.
- *
- * <p>A placa encaixa no soquete, mas pode ter saido de fabrica com uma BIOS anterior ao
- * processador e precisar de atualizacao. No fluxo guiado isso e <strong>somente
- * aviso</strong> (HU-005): a placa nunca e ocultada, e o texto lembra se ela atualiza a
- * BIOS sem uma CPU compativel (USB BIOS Flashback).</p>
- *
- * <p>O requisito vem de {@link RequisitoBIOS}, uma heuristica por ano de lancamento -
- * ver o Javadoc daquela classe para a limitacao da base.</p>
- */
 public final class LimitacaoBios implements RegraLimitacao {
 
     @Override

@@ -15,20 +15,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.Processador;
 
-/**
- * Regra <strong>L04</strong> - memoria x controlador da CPU x teto da placa-mae.
- *
- * <p>Dois avisos possiveis, ambos <strong>sem bloquear</strong> a escolha:</p>
- * <ul>
- *   <li>o kit roda abaixo da frequencia anunciada
- *       ({@code min(RAM, placa-mae, IMC da CPU)}) - caso obrigatorio da HU-004:
- *       8000 MT/s em placa de 6000 MT/s roda a 6000 MT/s (~25% de perda);</li>
- *   <li>o kit tem menos pentes que os canais da placa (single channel).</li>
- * </ul>
- *
- * <p>Roda quando o candidato e a memoria, a CPU ou a placa-mae, porque trocar qualquer um
- * dos tres muda o teto (a HU-011 reabre etapas nessa ordem).</p>
- */
 public final class LimitacaoMemoria implements RegraLimitacao {
 
     @Override

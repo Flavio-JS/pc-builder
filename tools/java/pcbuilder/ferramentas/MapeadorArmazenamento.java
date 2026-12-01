@@ -11,20 +11,12 @@ import pcbuilder.enums.TipoMidia;
 import pcbuilder.modelo.Armazenamento;
 import pcbuilder.modelo.Componente;
 
-/**
- * Converte os registros de {@code open-db/Storage} para o modelo do projeto.
- *
- * <p>O catalogo traz capacidade, tipo de midia, formato e interface. Velocidades,
- * consumo e TBW nao existem no catalogo e sao derivados da interface/geracao - sao
- * valores tipicos de cada classe de produto (ver {@code docs/base-mockada.md}).</p>
- */
 final class MapeadorArmazenamento {
 
     private static final Pattern PCIE = Pattern.compile("PCIe\\s*(\\d)\\.\\d\\s*x(\\d)");
     private static final Pattern SATA = Pattern.compile("SATA\\s*(\\d)");
 
     private MapeadorArmazenamento() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {

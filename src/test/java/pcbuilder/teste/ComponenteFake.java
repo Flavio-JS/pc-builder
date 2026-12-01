@@ -9,17 +9,6 @@ import pcbuilder.enums.Soquete;
 import pcbuilder.enums.TipoMemoria;
 import pcbuilder.modelo.Componente;
 
-/**
- * Componente artificial usado <strong>somente nos testes</strong>.
- *
- * <p>Serve para simular registros "sujos" que as classes de dominio tipadas nao
- * deixam criar no codigo de producao - por exemplo {@code tdpWatts = "65W"} ou um
- * campo calculado gravado. Sem ele, as verificacoes 2, 3, 4, 9 e 10 nao teriam como
- * ser exercitadas.</p>
- *
- * <p>A ficha padrao e a de um processador valido; cada teste troca um unico campo
- * com {@link Construtor#campo(String, Object)}.</p>
- */
 final class ComponenteFake extends Componente {
 
     private final Map<String, Object> especificos;
@@ -29,7 +18,6 @@ final class ComponenteFake extends Componente {
         this.especificos = new LinkedHashMap<>(construtor.especificos);
     }
 
-    /** Construtor de uma CPU valida, pronta para receber um campo "sujo". */
     static Construtor cpuValida() {
         return new Construtor();
     }
@@ -44,7 +32,6 @@ final class ComponenteFake extends Componente {
         return "ComponenteFake[" + getId() + "]";
     }
 
-    /** Builder do fake: preenche a ficha de CPU com valores que passam no checklist. */
     static final class Construtor extends Componente.Builder<Construtor> {
 
         private final Map<String, Object> especificos = new LinkedHashMap<>();
@@ -77,7 +64,6 @@ final class ComponenteFake extends Componente {
             especificos.put("indiceDesempenhoMultithread", 85);
         }
 
-        /** Troca (ou acrescenta) um campo da ficha do fake. */
         Construtor campo(String nome, Object valor) {
             especificos.put(nome, valor);
             return this;

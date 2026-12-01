@@ -8,30 +8,11 @@ import pcbuilder.enums.TipoMidia;
 import pcbuilder.modelo.Armazenamento;
 import pcbuilder.modelo.Componente;
 
-/**
- * Linha de apoio da etapa 5 (HU-008): resume a midia para quem nao diferencia SSD de HD.
- *
- * <p>Formatos da historia de usuario:</p>
- * <pre>
- * SSD NVMe M.2 2280 | 2 TB | 7000 MB/s
- * HD SATA 3.5" | 2 TB | 200 MB/s
- * </pre>
- *
- * <p>Capacidade, interface, formato e velocidade vem dos campos do componente; a
- * capacidade e convertida para TB quando e multipla de 1000 GB.</p>
- */
 public final class ResumoArmazenamento {
 
     private ResumoArmazenamento() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
-    /**
-     * Linha de apoio exibida ao lado do preco na lista da etapa 5.
-     *
-     * @param componente candidato da etapa (deve ser um {@link Armazenamento})
-     * @return o resumo em uma linha; vazio quando o componente nao e armazenamento
-     */
     public static String linhaDeApoio(Componente componente) {
         if (!(componente instanceof Armazenamento armazenamento)) {
             return "";
@@ -50,7 +31,6 @@ public final class ResumoArmazenamento {
         return String.join(" | ", partes);
     }
 
-    /** {@code SSD NVMe M.2 2280} ou {@code HD SATA 3.5"}. */
     private static String descricaoMidia(Armazenamento armazenamento) {
         List<String> partes = new ArrayList<>();
         if (armazenamento.getTipoMidia() != null) {
@@ -87,7 +67,6 @@ public final class ResumoArmazenamento {
         }
     }
 
-    /** {@code 2 TB} para 2000 GB; {@code 512 GB} para 512. */
     private static String capacidade(int gigabytes) {
         if (gigabytes >= 1000 && gigabytes % 1000 == 0) {
             return (gigabytes / 1000) + " TB";

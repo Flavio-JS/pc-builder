@@ -13,13 +13,6 @@ import pcbuilder.enums.TipoMemoria;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.PlacaMae;
 
-/**
- * Converte os registros de {@code open-db/Motherboard} para o modelo do projeto.
- *
- * <p>O catalogo nao traz VRM, perfis de overclock nem a potencia do slot x16; esses
- * valores sao derivados do chipset (ver {@link #PERFIS}) e do formato da placa. Os
- * chipsets fora do dominio do projeto sao descartados.</p>
- */
 final class MapeadorPlacaMae {
 
     private static final Map<String, Soquete> SOQUETES = Map.of(
@@ -29,7 +22,6 @@ final class MapeadorPlacaMae {
             "LGA 1700", Soquete.LGA1700,
             "LGA 1851", Soquete.LGA1851);
 
-    /** fases do VRM, corrente por fase, dissipador no VRM e preco base. */
     private record Perfil(int fases, int corrente, boolean dissipador, double preco) {
     }
 
@@ -62,12 +54,10 @@ final class MapeadorPlacaMae {
             Map.entry("B860", new Perfil(12, 60, true, 1300)),
             Map.entry("Z890", new Perfil(16, 70, true, 2400)));
 
-    /** Chipsets que o catalogo associa a kits de memoria mais rapidos. */
     private static final Set<String> DDR5_RAPIDA = Set.of(
             "B650E", "X670E", "B850", "X870", "X870E", "Z690", "Z790", "B860", "Z890");
 
     private MapeadorPlacaMae() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     static List<Componente> converter(List<Object> brutos, Estatisticas estatisticas) {
@@ -129,7 +119,6 @@ final class MapeadorPlacaMae {
         int sata6 = registro.inteiro("storage_devices.sata_6_gb_s");
         int sata3 = registro.inteiro("storage_devices.sata_3_gb_s");
         if (sata6 + sata3 == 0) {
-            // falha comum no catalogo: a placa tem portas, mas o campo veio zerado
             sata6 = 4;
         }
         List<Object> cpuPower = registro.lista("power_connectors.cpu_power");
@@ -182,9 +171,6 @@ final class MapeadorPlacaMae {
                 .construir();
     }
 
-    // ------------------------------------------------------------- auxiliares
-
-    /** "AMD B650" -&gt; "B650"; "Intel B760" -&gt; "B760". */
     private static String semFabricante(String chipset) {
         if (chipset == null) {
             return null;
@@ -228,7 +214,6 @@ final class MapeadorPlacaMae {
         };
     }
 
-    /** Geracoes PCIe dos slots M.2 (um item por slot com PCIe; SATA puro fica fora). */
     private static List<Integer> geracoesM2(Registro registro) {
         List<Integer> geracoes = new ArrayList<>();
         for (Object slot : registro.lista("m2_slots")) {
@@ -241,7 +226,6 @@ final class MapeadorPlacaMae {
         return geracoes;
     }
 
-    /** {quantidade de slots x16, geracao do melhor slot x16} ou {@code null}. */
     private static int[] slotPcie16(Registro registro) {
         int quantidade = 0;
         int geracao = 0;
@@ -256,7 +240,6 @@ final class MapeadorPlacaMae {
         return quantidade == 0 ? null : new int[] {quantidade, Math.max(1, geracao)};
     }
 
-    /** Extrai a geracao de um texto como "4.0", "PCIe 5.0 x4" ou "PCIe 3.0". */
     static int geracaoPcie(String texto) {
         if (texto == null) {
             return 4;

@@ -32,14 +32,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.servico.MontagemGuiada;
 import pcbuilder.servico.resumos.ResumoMemoria;
 
-/**
- * Testes da HU-006: etapa 3 (memoria) com filtro por tipo/capacidade, avisos de
- * frequencia/single channel/EXPO, {@code [M] Ver ocultos}, {@code [0] Voltar} e a
- * mensagem de selecao com capacidade e canal.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.EtapaMemoriaTeste}.</p>
- */
 public final class EtapaMemoriaTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -47,7 +39,6 @@ public final class EtapaMemoriaTeste {
     private static final AvaliadorLimitacoes AVALIADOR = new AvaliadorLimitacoes();
 
     private EtapaMemoriaTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -65,8 +56,6 @@ public final class EtapaMemoriaTeste {
 
         System.exit(Assercao.concluir());
     }
-
-    // -------------------------------------------------------------- linha de apoio
 
     private static void resumoDaLinhaDeApoio() {
         Memoria kit = memoria(16, 2, 8000, 38, true);
@@ -88,8 +77,6 @@ public final class EtapaMemoriaTeste {
         Assercao.iguais("canais: sem placa-mae usa a CPU", 2,
                 CalculadoraMemoria.canaisSuportados(montagem(cpu())));
     }
-
-    // ----------------------------------------------------------- caso 8000 x 6000
 
     private static void caso8000x6000() {
         Processador cpu = cpu();
@@ -163,8 +150,6 @@ public final class EtapaMemoriaTeste {
         Assercao.verdadeiro("etapa 3: kit dentro do teto nao gera aviso", semAviso != null);
     }
 
-    // ------------------------------------------------ C02/C03 (filtro e motivo)
-
     private static void ddr4OcultaComMotivo() {
         Processador cpu = cpu();
         PlacaMae placa = placa(6000, 4, 192, true, true);
@@ -202,8 +187,6 @@ public final class EtapaMemoriaTeste {
                 lista.getCompativeis().stream().map(Memoria.class::cast)
                         .allMatch(memoria -> CalculadoraMemoria.capacidadeTotalGB(memoria) <= 32));
     }
-
-    // ------------------------------------------------------- L04 e C02 (avisos)
 
     private static void singleChannelGeraAviso() {
         Processador cpu = cpu();
@@ -289,8 +272,6 @@ public final class EtapaMemoriaTeste {
                         .noneMatch(limitacao -> "C02".equals(limitacao.getRegraId())));
     }
 
-    // ------------------------------------------- voltar e fluxo pelo menu
-
     private static void etapaVoltarPreservaEscolhas() {
         Processador cpu = cpu();
         PlacaMae placa = placa(6000, 4, 192, true, true);
@@ -337,8 +318,6 @@ public final class EtapaMemoriaTeste {
         Assercao.verdadeiro("menu: avanca para a etapa 4",
                 texto.contains("=== Etapa 4 de 6 - Placa de Video"));
     }
-
-    // ---------------------------------------------------------------- auxiliares
 
     private static Processador cpu() {
         return Processador.builder()
@@ -446,7 +425,6 @@ public final class EtapaMemoriaTeste {
         throw new IllegalStateException("base sem CPU " + soquete);
     }
 
-    /** Primeiro aviso da regra informada; falha explicita quando a regra nao gerou nada. */
     private static Limitacao aviso(List<Limitacao> avisos, String regraId) {
         return avisos.stream()
                 .filter(limitacao -> regraId.equals(limitacao.getRegraId()))
@@ -455,7 +433,6 @@ public final class EtapaMemoriaTeste {
                         + " nao gerou aviso. Avisos: " + avisos));
     }
 
-    /** Linha de apoio do alvo, com as colunas alinhadas como na tela. */
     private static String apoioAlinhado(ListaFiltrada lista, Componente alvo) {
         int indice = lista.getCompativeis().indexOf(alvo);
         List<String> apoios = lista.getCompativeis().stream()
@@ -472,7 +449,6 @@ public final class EtapaMemoriaTeste {
         return "";
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

@@ -1,6 +1,5 @@
 package pcbuilder.enums;
 
-/** Padrao eletrico ATX da fonte (secao 12 do modelo de dados). */
 public enum PadraoATX {
 
     ATX_2_4,

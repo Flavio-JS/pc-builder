@@ -11,37 +11,20 @@ import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.relatorio.ResumoMontagem;
 import pcbuilder.relatorio.TabelaResumo;
 
-/**
- * Tela do resumo final (HU-010): tabela etapa/categoria/peca/preco, total, avisos e
- * rodape de comandos.
- *
- * <p>Comandos: {@code [T] Trocar uma peca} (HU-011), {@code [N] Nova montagem} e
- * {@code [0] Sair}.</p>
- */
 public final class TelaResumo {
 
-    /** Titulo do resumo. */
     public static final String TITULO = "=== Resumo da sua montagem ===";
-    /** Nota de rodape quando alguma peca nao tem preco no catalogo. */
     public static final String NOTA_SEM_PRECO = "(*) inclui peca sem preco no catalogo";
-    /** Rodape de comandos do resumo. */
     public static final String RODAPE = "[T] Trocar uma peca   [N] Nova montagem   [0] Sair";
-    /** Mensagem de comando invalido. */
     public static final String MENSAGEM_OPCAO_INVALIDA = "Digite uma das opcoes.";
-    /** Titulo da lista de etapas para troca (HU-011). */
     public static final String TITULO_TROCA = "=== Trocar uma peca ===";
-    /** Mensagem de etapa invalida na lista de troca. */
     public static final String MENSAGEM_ETAPA_INVALIDA =
             "Digite o numero da etapa ou 0 para voltar.";
 
-    /** Comando que inicia uma nova montagem. */
     public static final String COMANDO_NOVA = "N";
-    /** Comando que encerra a aplicacao. */
     public static final String COMANDO_SAIR = "0";
-    /** Comando de troca de peca (HU-011). */
     public static final String COMANDO_TROCAR = "T";
 
-    /** O que o usuario escolheu no rodape. */
     public enum Resultado {
         TROCAR,
         NOVA_MONTAGEM,
@@ -54,11 +37,6 @@ public final class TelaResumo {
         this.terminal = terminal;
     }
 
-    /**
-     * Imprime a tabela, o total, os avisos e o rodape.
-     *
-     * @param resumo resumo da montagem
-     */
     public void imprimir(ResumoMontagem resumo) {
         terminal.linha(TITULO);
         terminal.linha(TabelaResumo.separador());
@@ -86,22 +64,10 @@ public final class TelaResumo {
         terminal.linha(RODAPE);
     }
 
-    /**
-     * Mensagem de montagem incompleta.
-     *
-     * @param resumo resumo com pendencias
-     */
     public void imprimirPendencias(ResumoMontagem resumo) {
         terminal.linha("Complete as etapas pendentes: " + resumo.descricaoPendencias() + ".");
     }
 
-    /**
-     * Mostra o resumo e processa os comandos do rodape.
-     *
-     * @param resumo resumo da montagem (completa)
-     * @return {@link Resultado#TROCAR}, {@link Resultado#NOVA_MONTAGEM} ou
-     *         {@link Resultado#SAIR}
-     */
     public Resultado executar(ResumoMontagem resumo) {
         terminal.limparTela();
         while (true) {
@@ -124,12 +90,6 @@ public final class TelaResumo {
         }
     }
 
-    /**
-     * Lista as seis etapas com a peca atual e o preco e pede qual reabrir (HU-011).
-     *
-     * @param resumo resumo atual
-     * @return o numero da etapa escolhida (1 a 6) ou {@code 0} para voltar ao resumo
-     */
     public int escolherEtapa(ResumoMontagem resumo) {
         terminal.limparTela();
         while (true) {
@@ -154,7 +114,6 @@ public final class TelaResumo {
                     return etapa;
                 }
             } catch (NumberFormatException causa) {
-                // cai na mensagem abaixo
             }
             terminal.linha(MENSAGEM_ETAPA_INVALIDA);
         }

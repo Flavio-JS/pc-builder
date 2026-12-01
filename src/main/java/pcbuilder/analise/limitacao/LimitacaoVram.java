@@ -12,13 +12,6 @@ import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaVideo;
 
-/**
- * Regra <strong>L07</strong> - VRAM da GPU x resolucao-alvo.
- *
- * <p>A resolucao vem de {@code gpu.resolucaoAlvo} (o fluxo nao coleta perfil de uso). VRAM
- * abaixo do minimo da resolucao nao impede a escolha: a placa roda, mas com texturas
- * reduzidas e engasgos.</p>
- */
 public final class LimitacaoVram implements RegraLimitacao {
 
     @Override

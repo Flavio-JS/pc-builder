@@ -8,15 +8,9 @@ import pcbuilder.enums.FormatoArmazenamento;
 import pcbuilder.enums.InterfaceArmazenamento;
 import pcbuilder.enums.TipoMidia;
 
-/** Armazenamento (SSD ou HD) - secao 7 do modelo de dados. */
 public final class Armazenamento extends Componente {
 
     private final TipoMidia tipoMidia;
-    /**
-     * No modelo de dados o campo se chama {@code interface}; em Java esse nome e
-     * palavra reservada, por isso o atributo ganhou o sufixo
-     * ({@code interfaceArmazenamento}) e a chave da ficha continua "interface".
-     */
     private final InterfaceArmazenamento interfaceArmazenamento;
     private final FormatoArmazenamento formato;
     private final int capacidadeGB;
@@ -122,7 +116,6 @@ public final class Armazenamento extends Componente {
         return campos;
     }
 
-    /** Builder de {@link Armazenamento}; a categoria ja sai fixa como {@code ARMAZENAMENTO}. */
     public static final class Builder extends Componente.Builder<Builder> {
 
         private TipoMidia tipoMidia;

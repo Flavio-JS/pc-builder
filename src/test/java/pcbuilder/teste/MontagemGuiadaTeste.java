@@ -22,13 +22,6 @@ import pcbuilder.modelo.Processador;
 import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.servico.MontagemGuiada;
 
-/**
- * Testes da HU-002: escolher, cancelar e opcao invalida na etapa 1, categoria vazia e
- * a montagem sobrevivendo ao avanco de etapa.
- *
- * <p>Execucao (sem JUnit):
- * {@code java -cp build/classes;build/classes-test pcbuilder.teste.MontagemGuiadaTeste}.</p>
- */
 public final class MontagemGuiadaTeste {
 
     private static final CatalogoMock CATALOGO = CatalogoMock.criar();
@@ -36,7 +29,6 @@ public final class MontagemGuiadaTeste {
             CATALOGO.porCategoria(CategoriaComponente.CPU);
 
     private MontagemGuiadaTeste() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) {
@@ -300,7 +292,6 @@ public final class MontagemGuiadaTeste {
                 + " | video integrado: " + (cpu.isPossuiVideoIntegrado() ? "sim" : "nao");
     }
 
-    /** Quantas vezes o trecho aparece no texto. */
     private static int contar(String texto, String trecho) {
         int total = 0;
         int posicao = texto.indexOf(trecho);
@@ -311,7 +302,6 @@ public final class MontagemGuiadaTeste {
         return total;
     }
 
-    /** Terminal com a entrada digitada e a saida capturada em memoria. */
     private static final class Saida {
 
         private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();

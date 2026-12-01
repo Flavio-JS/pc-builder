@@ -20,28 +20,11 @@ import pcbuilder.servico.ProblemaCadastro;
 import pcbuilder.servico.ResultadoValidacao;
 import pcbuilder.servico.ValidadorCadastro;
 
-/**
- * Gera {@code src/main/resources/base/componentes.json} a partir do catalogo
- * OpenDB.
- *
- * <p>Uso (a partir da pasta {@code pc-builder}):</p>
- * <pre>
- * java -cp "build/classes;build/tools" pcbuilder.ferramentas.ConversorOpenDb \
- *      --entrada ../buildcores-open-db/open-db \
- *      --saida src/main/resources/base/componentes.json
- * </pre>
- *
- * <p>O conversor monta os objetos do proprio dominio, valida cada um com
- * {@link ValidadorCadastro} e so escreve o arquivo com os registros aprovados. O
- * codigo de saida e {@code 2} quando algum registro e descartado, para o problema
- * ser corrigido nas heuristicas em vez de passar despercebido.</p>
- */
 public final class ConversorOpenDb {
 
     private static final int AMOSTRA_DE_ERROS = 10;
 
     private ConversorOpenDb() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
     public static void main(String[] args) throws IOException {
@@ -115,7 +98,6 @@ public final class ConversorOpenDb {
         return registros;
     }
 
-    /** Mantem um unico registro por id (o catalogo pode repetir a mesma peca). */
     private static List<Componente> removerIdsRepetidos(List<Componente> componentes,
             Estatisticas estatisticas) {
         Set<String> ids = new LinkedHashSet<>();
@@ -140,7 +122,7 @@ public final class ConversorOpenDb {
         cabecalho.put("porCategoria", contarPorCategoria(componentes));
 
         StringBuilder json = new StringBuilder(Json.escrever(cabecalho));
-        json.setLength(json.length() - 1); // remove o '}' para encaixar o array
+        json.setLength(json.length() - 1);
         json.append(",\"componentes\":[\n");
 
         for (int indice = 0; indice < componentes.size(); indice++) {

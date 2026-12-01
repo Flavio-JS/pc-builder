@@ -1,6 +1,5 @@
 package pcbuilder.enums;
 
-/** Resolucao alvo da placa de video (secao 12 do modelo de dados). */
 public enum Resolucao {
 
     FHD_1080P("1080p"),

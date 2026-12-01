@@ -6,21 +6,8 @@ import java.util.List;
 import pcbuilder.modelo.Fonte;
 import pcbuilder.modelo.Montagem;
 
-/**
- * Requisitos que a fonte precisa atender (HU-009): potencia minima e conectores.
- *
- * <p>E a unica fonte dos numeros exibidos no cabecalho da etapa 6 **e** usados pelo
- * filtro C10 - assim a tela e o filtro nunca divergem. A potencia vem de
- * {@link CalculadoraConsumo#consumoComMargemWatts(Montagem)}; os conectores saem de
- * {@code gpu.quantidadeConectores16pin/8pin/6pin} e
- * {@code placaMae.quantidadeConectoresCPU8pin}.</p>
- *
- * <p>Quando a etapa 4 foi pulada (CPU com video integrado), a montagem nao tem GPU e
- * so o conector de 8 pinos da placa-mae e exigido.</p>
- */
 public final class RequisitosFonte {
 
-    /** Tipos de conector de energia que a fonte pode precisar fornecer. */
     public enum TipoConector {
 
         PCIE_16("16-pinos", "16 pinos", "placa de video"),
@@ -38,23 +25,19 @@ public final class RequisitosFonte {
             this.origem = origem;
         }
 
-        /** Rotulo para o cabecalho ({@code 16-pinos}, {@code 8-pinos}...). */
         public String getRotulo() {
             return rotulo;
         }
 
-        /** Rotulo usado no motivo do filtro ({@code 16 pinos}, {@code 8 pinos para a CPU}). */
         public String getRotuloFiltro() {
             return rotuloFiltro;
         }
 
-        /** Peca que exige o conector ({@code placa de video} / {@code placa-mae}). */
         public String getOrigem() {
             return origem;
         }
     }
 
-    /** Um conector exigido: tipo + quantidade. */
     public static final class Requisito {
 
         private final TipoConector tipo;
@@ -75,20 +58,12 @@ public final class RequisitosFonte {
     }
 
     private RequisitosFonte() {
-        // classe utilitaria: nao deve ser instanciada
     }
 
-    /** Potencia minima da fonte, ja com a margem de seguranca. */
     public static int potenciaNecessariaWatts(Montagem montagem) {
         return CalculadoraConsumo.consumoComMargemWatts(montagem);
     }
 
-    /**
-     * Conectores exigidos pela configuracao, na ordem GPU 16/8/6 e CPU 8.
-     *
-     * @param montagem pecas escolhidas
-     * @return lista vazia quando nao ha GPU nem placa-mae
-     */
     public static List<Requisito> conectores(Montagem montagem) {
         List<Requisito> requisitos = new ArrayList<>();
         ComponentesDaMontagem.placaVideo(montagem).ifPresent(gpu -> {
@@ -101,13 +76,6 @@ public final class RequisitosFonte {
         return List.copyOf(requisitos);
     }
 
-    /**
-     * Quantos conectores do tipo a fonte oferece.
-     *
-     * @param fonte fonte candidata
-     * @param tipo tipo do conector
-     * @return a quantidade disponivel
-     */
     public static int disponivel(Fonte fonte, TipoConector tipo) {
         switch (tipo) {
             case PCIE_16:
@@ -123,13 +91,6 @@ public final class RequisitosFonte {
         }
     }
 
-    /**
-     * Descricao para o cabecalho da etapa:
-     * {@code 1x 16-pinos (placa de video) + 1x 8-pinos (placa-mae)}.
-     *
-     * @param montagem pecas escolhidas
-     * @return a descricao, ou vazio quando nada e exigido
-     */
     public static String descricaoConectores(Montagem montagem) {
         List<String> partes = new ArrayList<>();
         for (Requisito requisito : conectores(montagem)) {

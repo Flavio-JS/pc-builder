@@ -34,76 +34,40 @@ import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
-/**
- * Aplica as <strong>10 verificacoes</strong> do checklist de cadastro
- * (secao 18 do modelo de dados) sobre os componentes carregados.
- *
- * <p>Cada verificacao produz um {@link ProblemaCadastro} classificado como
- * {@code ERRO} (o registro e descartado) ou {@code AVISO} (o registro e usavel com
- * ressalva). A classe nao imprime nada e nao encerra o programa: devolve um
- * {@link ResultadoValidacao} para quem chamou decidir o que fazer.</p>
- *
- * <p>As verificacoes 2, 3, 9 e 10 existem para proteger a base de registros
- * "sujos" ("65W" em um campo de watts, campo calculado gravado, campo curinga).
- * Como as classes de dominio sao tipadas e imutaveis, esses defeitos nao nascem no
- * compilador: eles viriam de uma fonte externa e, por isso, a validacao precisa
- * saber reconhece-los.</p>
- */
 public final class ValidadorCadastro {
 
-    /** 1 - todo campo obrigatorio preenchido. */
     public static final int OBRIGATORIOS = 1;
-    /** 2 - nenhum campo com numero + texto. */
     public static final int NUMERO_COM_TEXTO = 2;
-    /** 3 - nenhum campo com unidade duplicada. */
     public static final int UNIDADE_DUPLICADA = 3;
-    /** 4 - enums dentro do dominio da secao 12. */
     public static final int DOMINIO_ENUM = 4;
-    /** 5 - valores positivos onde so positivo faz sentido. */
     public static final int VALORES_POSITIVOS = 5;
-    /** 6 - {@code null} usado so onde o campo nao se aplica. */
     public static final int APLICABILIDADE_NULL = 6;
-    /** 7 - coerencia interna minima. */
     public static final int COERENCIA = 7;
-    /** 8 - identificador unico. */
     public static final int ID_UNICO = 8;
-    /** 9 - nenhum campo derivado gravado. */
     public static final int CAMPO_DERIVADO = 9;
-    /** 10 - nenhum campo generico usado como curinga. */
     public static final int CAMPO_GENERICO = 10;
 
-    /** Campos de texto livre: sao os unicos que podem guardar letras. */
     private static final Set<String> CAMPOS_TEXTUAIS = Set.of("id", "modelo", "fabricante", "observacoes");
 
-    /** Campos comuns obrigatorios em qualquer categoria (secao 2). */
     private static final List<String> CAMPOS_OBRIGATORIOS_COMUNS =
             List.of("id", "modelo", "fabricante", "categoria", "precoMedioBRL");
 
-    /** Campos "Obrig. Sim" das secoes 3 a 8, por categoria. */
     private static final Map<CategoriaComponente, List<String>> CAMPOS_OBRIGATORIOS =
             criarCamposObrigatorios();
 
-    /** Campos em que zero nao tem significado: precisam ser maiores que zero. */
     private static final Set<String> CAMPOS_POSITIVOS = Set.of(
-            // CPU
             "nucleosFisicos", "threads", "frequenciaBaseMHz", "frequenciaBoostMHz", "tdpWatts",
             "consumoMaximoWatts", "canaisMemoria", "frequenciaMemoriaNativaMTs",
             "capacidadeMaximaMemoriaGB", "versaoPCIeMaxima", "pistasPCIeLivres",
             "indiceDesempenhoSingleThread", "indiceDesempenhoMultithread",
-            // Placa-mae
             "larguraMm", "vrmFasesCPU", "vrmCorrentePorFaseA", "quantidadeSlotsMemoria",
             "frequenciaMemoriaMaximaMTs", "geracaoMaximaSlotM2", "geracaoMinimaSlotM2",
             "versaoSlotPCIe16", "pistasSlotPCIe16", "quantidadeConectoresATX24pin",
-            // Memoria
             "capacidadePorPenteGB", "quantidadePentes", "frequenciaMTs", "latenciaCAS",
-            // Placa de video
             "memoriaVRAMGB", "versaoPCIe", "pistasPCIe", "espessuraSlots", "indiceDesempenhoGPU",
-            // Armazenamento
             "capacidadeGB", "leituraSequencialMBs", "escritaSequencialMBs", "consumoMedioWatts",
-            // Fonte
             "potenciaTotalWatts", "potenciaTrilho12VWatts", "velocidadeSATAGbps", "comprimentoMm");
 
-    /** Campos calculados (secao 16): nunca podem ser gravados no cadastro. */
     private static final Set<String> CAMPOS_DERIVADOS = Set.of(
             "capacidadeTotalMemoriaGB", "memoriaEmDualChannel", "correnteExigidaCPUAmperes",
             "capacidadeVRMAmperes", "percentualUsoVRM", "folgaTermicaCooler",
@@ -112,27 +76,15 @@ public final class ValidadorCadastro {
             "requisitosFonte", "percentualCargaFonte", "capacidadeTotalArmazenamentoGB",
             "desequilibrioCpuGpu");
 
-    /** Nomes de campo "curinga" que escondem qualquer informacao sem validacao. */
     private static final Set<String> CAMPOS_GENERICOS = Set.of(
             "outrosDados", "especificacoes", "specs", "dados", "extras", "informacoes",
             "camposExtras", "observacaoGeral", "curinga", "diversos", "varios", "misc");
 
-    /** Sufixo do nome -> unidade que o proprio nome do campo ja carrega. */
     private static final Map<String, String> UNIDADES_POR_SUFIXO = criarUnidades();
 
-    /** Campo de enum -> tipo do enum, por categoria (o mesmo nome muda de dominio). */
     private static final Map<CategoriaComponente, Map<String, Class<? extends Enum<?>>>> CAMPOS_ENUM =
             criarCamposEnum();
 
-    // ------------------------------------------------------------------ carga
-
-    /**
-     * Valida uma lista de registros. A verificacao 8 (id unico) so faz sentido no
-     * conjunto: o primeiro registro com um id fica, os repetidos sao descartados.
-     *
-     * @param registros registros carregados do mock
-     * @return objeto com os problemas e com os registros que passaram
-     */
     public ResultadoValidacao validar(List<Componente> registros) {
         List<ProblemaCadastro> problemas = new ArrayList<>();
         List<Componente> validos = new ArrayList<>();
@@ -153,12 +105,6 @@ public final class ValidadorCadastro {
         return new ResultadoValidacao(registros, validos, problemas);
     }
 
-    /**
-     * Aplica as verificacoes de um registro isolado (1 a 7, 9 e 10).
-     *
-     * @param componente registro a avaliar
-     * @return lista vazia quando o registro esta limpo
-     */
     public List<ProblemaCadastro> avaliar(Componente componente) {
         List<ProblemaCadastro> problemas = new ArrayList<>();
         Map<String, Object> campos = componente.campos();
@@ -174,9 +120,6 @@ public final class ValidadorCadastro {
         return problemas;
     }
 
-    // -------------------------------------------------- 1, 9 e 10 (por campo)
-
-    /** Verificacao 1: campos obrigatorios presentes e nao vazios. */
     private void verificarObrigatorios(Componente componente, Map<String, Object> campos,
             List<ProblemaCadastro> problemas) {
         List<String> obrigatorios = new ArrayList<>(CAMPOS_OBRIGATORIOS_COMUNS);
@@ -194,7 +137,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    /** Verificacoes 9 e 10: nada de campo calculado nem de campo curinga. */
     private void verificarCamposProibidos(Componente componente, Map<String, Object> campos,
             List<ProblemaCadastro> problemas) {
         for (String campo : campos.keySet()) {
@@ -209,7 +151,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    /** Verificacoes 2 e 3: campo numerico nao pode receber texto nem repetir a unidade. */
     private void verificarNumeroComTexto(Componente componente, Map<String, Object> campos,
             List<ProblemaCadastro> problemas) {
         for (Map.Entry<String, Object> entrada : campos.entrySet()) {
@@ -232,9 +173,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    // ------------------------------------------- 4, 5 e 6 (por componente)
-
-    /** Verificacao 4: todo campo de enum precisa de um valor do dominio fechado. */
     private void verificarDominiosEnum(Componente componente, Map<String, Object> campos,
             List<ProblemaCadastro> problemas) {
         verificarEnum(componente, "categoria", campos.get("categoria"), CategoriaComponente.class, problemas);
@@ -251,7 +189,7 @@ public final class ValidadorCadastro {
     private void verificarEnum(Componente componente, String campo, Object valor,
             Class<? extends Enum<?>> tipo, List<ProblemaCadastro> problemas) {
         if (valor == null) {
-            return; // ausencia e tratada pela verificacao 1 quando o campo e obrigatorio
+            return;
         }
         if (valor instanceof Collection<?> itens) {
             for (Object item : itens) {
@@ -265,7 +203,7 @@ public final class ValidadorCadastro {
         if (valor instanceof CharSequence texto) {
             for (Object constante : tipo.getEnumConstants()) {
                 if (((Enum<?>) constante).name().equals(texto.toString())) {
-                    return; // texto identico a um valor do dominio: aceitavel
+                    return;
                 }
             }
         }
@@ -273,7 +211,6 @@ public final class ValidadorCadastro {
                 "valor '" + valor + "' fora do dominio " + tipo.getSimpleName()));
     }
 
-    /** Verificacao 5: campos em que zero/negativo nao fazem sentido. */
     private void verificarValoresPositivos(Componente componente, Map<String, Object> campos,
             List<ProblemaCadastro> problemas) {
         for (String campo : CAMPOS_POSITIVOS) {
@@ -285,7 +222,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    /** Verificacao 6: {@code null} so onde o campo realmente nao se aplica. */
     private void verificarAplicabilidade(Componente componente, List<ProblemaCadastro> problemas) {
         if (componente instanceof Armazenamento armazenamento) {
             boolean nvme = armazenamento.getInterfaceArmazenamento() == InterfaceArmazenamento.NVME;
@@ -334,7 +270,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    /** Verificacao 7: relacoes que sempre tem de valer dentro do mesmo registro. */
     private void verificarCoerencia(Componente componente, List<ProblemaCadastro> problemas) {
         if (componente instanceof Processador cpu) {
             if (cpu.getFrequenciaBaseMHz() > cpu.getFrequenciaBoostMHz()) {
@@ -413,8 +348,6 @@ public final class ValidadorCadastro {
         }
     }
 
-    // ------------------------------------------------------------- utilidades
-
     private static ProblemaCadastro problema(int verificacao, NivelProblema nivel, Componente componente,
             String campo, String descricao) {
         return new ProblemaCadastro(verificacao, nivel, componente.getId(), campo, descricao);
@@ -429,7 +362,6 @@ public final class ValidadorCadastro {
         return false;
     }
 
-    /** Devolve a unidade que o nome do campo ja carrega ({@code tdpWatts} -&gt; "W"). */
     private static String unidadeDoCampo(String campo) {
         if (campo == null) {
             return null;
@@ -442,7 +374,6 @@ public final class ValidadorCadastro {
         return null;
     }
 
-    /** {@code true} quando o texto traz um numero seguido da unidade (ex.: "65W"). */
     private static boolean contemUnidade(String texto, String unidade) {
         return Pattern.compile("(?i)\\d\\s*" + Pattern.quote(unidade)).matcher(texto).find();
     }
@@ -466,7 +397,6 @@ public final class ValidadorCadastro {
         return unidades;
     }
 
-    /** Campos "Obrig. Sim" das secoes 3 a 8 (as contagens batem com a secao 19). */
     private static Map<CategoriaComponente, List<String>> criarCamposObrigatorios() {
         Map<CategoriaComponente, List<String>> mapa = new EnumMap<>(CategoriaComponente.class);
 
@@ -511,7 +441,6 @@ public final class ValidadorCadastro {
         return mapa;
     }
 
-    /** Dominio fechado de cada campo de enum, por categoria (secao 12). */
     private static Map<CategoriaComponente, Map<String, Class<? extends Enum<?>>>> criarCamposEnum() {
         Map<CategoriaComponente, Map<String, Class<? extends Enum<?>>>> mapa =
                 new EnumMap<>(CategoriaComponente.class);
@@ -546,4 +475,3 @@ public final class ValidadorCadastro {
         return mapa;
     }
 }
-
