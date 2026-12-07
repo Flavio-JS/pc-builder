@@ -88,22 +88,14 @@ public final class TelaEtapa {
     }
 
     private static String rotuloSelecionado(CategoriaComponente categoria) {
-        switch (categoria) {
-            case CPU:
-                return "Processador selecionado";
-            case PLACA_MAE:
-                return "Placa-mae selecionada";
-            case MEMORIA:
-                return "Memoria selecionada";
-            case PLACA_VIDEO:
-                return "Placa de video selecionada";
-            case ARMAZENAMENTO:
-                return "Armazenamento selecionado";
-            case FONTE:
-                return "Fonte selecionada";
-            default:
-                return "Peca selecionada";
-        }
+        return switch (categoria) {
+            case CPU -> "Processador selecionado";
+            case PLACA_MAE -> "Placa-mae selecionada";
+            case MEMORIA -> "Memoria selecionada";
+            case PLACA_VIDEO -> "Placa de video selecionada";
+            case ARMAZENAMENTO -> "Armazenamento selecionado";
+            case FONTE -> "Fonte selecionada";
+        };
     }
 
     public static String barraProgresso(int etapaAtual) {

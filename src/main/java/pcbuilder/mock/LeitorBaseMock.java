@@ -76,7 +76,6 @@ public final class LeitorBaseMock {
             case PLACA_VIDEO -> placaVideo(registro);
             case ARMAZENAMENTO -> armazenamento(registro);
             case FONTE -> fonte(registro);
-            default -> null;
         };
     }
 

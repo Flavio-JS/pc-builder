@@ -386,7 +386,7 @@ Todo campo de enum precisa ter **valores fixos no código**, nunca texto livre d
 
 | Enum | Valores | Exemplo real |
 | --- | --- | --- |
-| `CategoriaComponente` | `CPU`, `PLACA_MAE`, `MEMORIA`, `PLACA_VIDEO`, `ARMAZENAMENTO`, `FONTE`, `COOLER`, `GABINETE`, `MONITOR` | `CPU` |
+| `CategoriaComponente` | `CPU`, `PLACA_MAE`, `MEMORIA`, `PLACA_VIDEO`, `ARMAZENAMENTO`, `FONTE` | `CPU` |
 | `Soquete` | `AM4`, `AM5`, `LGA1700`, `LGA1851`, `AM3`, `LGA1200` | `AM5` |
 | `Chipset` | `A320`, `B350`, `B450`, `A520`, `B550`, `X570`, `A620`, `B650`, `B650E`, `X670`, `X670E`, `B850`, `X870`, `X870E`, `H410`, `B460`, `H510`, `B560`, `Z490`, `Z590`, `H610`, `B660`, `B760`, `Z690`, `Z790`, `B860`, `Z890` | `B650` |
 | `FormatoPlacaMae` | `E_ATX`, `ATX`, `MATX`, `MINI_ITX` | `ATX` |
@@ -398,7 +398,7 @@ Todo campo de enum precisa ter **valores fixos no código**, nunca texto livre d
 | `FormatoArmazenamento` | `M2_2280`, `M2_2242`, `M2_22110`, `SATA_2_5`, `SATA_3_5` | `M2_2280` |
 | `Certificado80Plus` | `NENHUM`, `WHITE`, `BRONZE`, `SILVER`, `GOLD`, `PLATINUM`, `TITANIUM` | `GOLD` |
 | `Modularidade` | `NAO_MODULAR`, `SEMI_MODULAR`, `TOTALMENTE_MODULAR` | `TOTALMENTE_MODULAR` |
-| `PadraoATX` | `ATX_2_4`, `ATX_3_0`, `ATX_3_1` | `ATX_3_0` |
+| `PadraoATX` | `ATX_2_4`, `ATX_3_0` | `ATX_3_0` |
 | `TipoCooler` | `AIR`, `AIO` | `AIR` |
 | `Resolucao` | `FHD_1080P`, `QHD_1440P`, `UHD_4K` | `QHD_1440P` |
 | `ConexaoVideo` | `HDMI_2_1`, `DISPLAYPORT_1_4` | `DISPLAYPORT_1_4` |
@@ -457,7 +457,7 @@ Diferente das regras da seção 13 (que dizem "não encaixa"), estas dizem **"en
 | **L10** | Armazenamento ↔ slot | `armazenamento.interface`, `versaoPCIe`, `velocidadeSATAGbps`, `placaMae.geracaoMinimaSlotM2`, `placaMae.velocidadeSATAGbps` | NVMe instalado em slot de geração inferior, ou SATA em porta de 3 Gb/s → ⚠️ velocidade cortada; quantificar com a banda efetiva de **L05**. |
 | **L11** | Pistas PCIe da CPU ↔ GPU + NVMe | `cpu.pistasPCIeLivres`, `gpu.pistasPCIe`, `armazenamento.pistasPCIe` | `pistasNecessarias = gpu.pistasPCIe + Σ(armazenamento.pistasPCIe)`. Se exceder `cpu.pistasPCIeLivres` → os slots restantes passam a dividir pistas do chipset (⚠️ o segundo M.2 pode desativar uma porta SATA ou reduzir o slot x16 para x8). |
 
-> **Ordem de avaliação sugerida:** primeiro as regras **C** (sem compatibilidade não faz sentido falar de desempenho), depois **L02 → L04 → L05 → L06 → L07 → L09 → L10 → L11** e, por último, **L01** (que depende do conjunto já validado). `L03` e `L08` só entram em fases futuras, com cooler e perfil de uso.
+> **Ordem de avaliação sugerida:** primeiro as regras **C** (sem compatibilidade não faz sentido falar de desempenho), depois **L02 → L04 → L05 → L06 → L07 → L09 → L10 → L11** e, por último, **L01** (que depende do conjunto já validado). `L03` e `L08` só entram em fases futuras, com perfil de uso.
 
 ---
 
@@ -471,7 +471,6 @@ Não são dados de componente: ficam em uma classe de configuração, para poder
 | `MARGEM_SEGURANCA_FONTE` | `1.40` | 40% de folga sobre o consumo total (**L06**), citada em [`exemplo-de-componentes.md`](./exemplo-de-componentes.md). |
 | `LIMITE_ALERTA_USO_VRM` | `80%` | Em **L02**, acima disso a placa-mãe estrangula a CPU por temperatura. |
 | `LIMITE_ALERTA_USO_VRM_SEM_DISSIPADOR` | `60%` | Mesmo cálculo quando `vrmPossuiDissipador = false`. |
-| `FOLGA_MINIMA_COOLER` | `20%` | Em **L03**, abaixo disso o cooler trabalha no limite. |
 | `TOLERANCIA_DESEQUILIBRIO_CPU_GPU` | `15%` | Em **L01**, diferença aceitável entre os índices de desempenho. |
 | `FAIXA_EFICIENCIA_FONTE_MIN` / `MAX` | `40%` / `60%` | Faixa de carga em que a fonte atinge a melhor eficiência (**L09**). |
 | `CONSUMO_BASE_SISTEMA_WATTS` | `50 W` | Reserva para placa-mãe + RAM + SSD + fans quando esses componentes não estão cadastrados (**L06**). |
@@ -492,7 +491,6 @@ Estes valores aparecem no relatório final, mas nascem de contas sobre os campos
 | `correnteExigidaCPUAmperes` | `consumoMaximoWatts / tensaoMaximaVolts` | L02 |
 | `capacidadeVRMAmperes` | `vrmFasesCPU × vrmCorrentePorFaseA` | L02 |
 | `percentualUsoVRM` | `correnteExigidaCPUAmperes / capacidadeVRMAmperes` | L02 |
-| `folgaTermicaCooler` | `(tdpSuportadoWatts − consumoMaximoWatts) / consumoMaximoWatts` | L03 |
 | `frequenciaEfetivaMemoriaMTs` | `min(ram, placaMãe, cpu.frequenciaMaximaSincronaMTs)` | L04 |
 | `latenciaEfetivaNs` | `latenciaCAS / frequenciaEfetivaMTs × 2000` | L04 |
 | `bandaEfetivaPCIeGBs` | `pistasEfetivas × bandaPorPista(versaoEfetiva)` | L05 |

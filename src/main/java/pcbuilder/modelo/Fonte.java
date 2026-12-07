@@ -63,18 +63,6 @@ public final class Fonte extends Componente {
         return certificacao80Plus;
     }
 
-    public Double getEficienciaPercentualCarga50() {
-        return eficienciaPercentualCarga50;
-    }
-
-    public Modularidade getModularidade() {
-        return modularidade;
-    }
-
-    public PadraoATX getPadraoATX() {
-        return padraoATX;
-    }
-
     public int getQuantidadeConectores16pin12VHPWR() {
         return quantidadeConectores16pin12VHPWR;
     }
@@ -95,24 +83,12 @@ public final class Fonte extends Componente {
         return quantidadeConectoresCPU4pin;
     }
 
-    public int getQuantidadeConectoresSATA() {
-        return quantidadeConectoresSATA;
-    }
-
-    public Integer getQuantidadeConectoresMolex() {
-        return quantidadeConectoresMolex;
-    }
-
     public int getComprimentoMm() {
         return comprimentoMm;
     }
 
     public Integer getAlturaMm() {
         return alturaMm;
-    }
-
-    public Boolean getPossuiPFCAtivo() {
-        return possuiPFCAtivo;
     }
 
     @Override

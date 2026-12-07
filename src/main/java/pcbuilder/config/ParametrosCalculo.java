@@ -49,31 +49,21 @@ public final class ParametrosCalculo {
         if (resolucao == null) {
             return 0;
         }
-        switch (resolucao) {
-            case FHD_1080P:
-                return 8;
-            case QHD_1440P:
-                return 12;
-            case UHD_4K:
-                return 16;
-            default:
-                return 0;
-        }
+        return switch (resolucao) {
+            case FHD_1080P -> 8;
+            case QHD_1440P -> 12;
+            case UHD_4K -> 16;
+        };
     }
 
     public static int toleranciaDesequilibrioCpuGpuPercentual(Resolucao resolucao) {
         if (resolucao == null) {
             return TOLERANCIA_DESEQUILIBRIO_CPU_GPU_PERCENTUAL;
         }
-        switch (resolucao) {
-            case FHD_1080P:
-                return 10;
-            case QHD_1440P:
-                return 15;
-            case UHD_4K:
-                return 20;
-            default:
-                return TOLERANCIA_DESEQUILIBRIO_CPU_GPU_PERCENTUAL;
-        }
+        return switch (resolucao) {
+            case FHD_1080P -> 10;
+            case QHD_1440P -> 15;
+            case UHD_4K -> 20;
+        };
     }
 }

@@ -77,18 +77,6 @@ public final class Armazenamento extends Componente {
         return leituraSequencialMBs;
     }
 
-    public int getEscritaSequencialMBs() {
-        return escritaSequencialMBs;
-    }
-
-    public Integer getTbw() {
-        return tbw;
-    }
-
-    public Boolean getPossuiDRAMCache() {
-        return possuiDRAMCache;
-    }
-
     public Double getConsumoMedioWatts() {
         return consumoMedioWatts;
     }

@@ -5,7 +5,6 @@ import java.io.PrintStream;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Map;
 
 import pcbuilder.analise.CalculadoraMemoria;
 import pcbuilder.analise.filtro.FiltroEtapa;

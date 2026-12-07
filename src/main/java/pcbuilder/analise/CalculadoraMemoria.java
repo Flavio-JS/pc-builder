@@ -35,13 +35,6 @@ public final class CalculadoraMemoria {
         return efetiva;
     }
 
-    public static double latenciaEfetivaNs(int latenciaCAS, int frequenciaEfetivaMTs) {
-        if (frequenciaEfetivaMTs <= 0) {
-            return 0;
-        }
-        return latenciaCAS / (double) frequenciaEfetivaMTs * 2000;
-    }
-
     public static double perdaFrequenciaPercentual(int frequenciaAnunciada, int frequenciaEfetiva) {
         if (frequenciaAnunciada <= 0) {
             return 0;

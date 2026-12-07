@@ -113,7 +113,7 @@ public final class TelaResumo {
                 if (etapa >= 0 && etapa <= OrdemEtapas.TOTAL_ETAPAS) {
                     return etapa;
                 }
-            } catch (NumberFormatException causa) {
+            } catch (NumberFormatException ignorada) {
             }
             terminal.linha(MENSAGEM_ETAPA_INVALIDA);
         }

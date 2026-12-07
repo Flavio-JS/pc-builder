@@ -20,7 +20,6 @@ public final class FiltroEtapa {
             new FiltroMemoriaECC(),
             new FiltroSlotArmazenamento(),
             new FiltroSlotPcie(),
-            new FiltroVideoIntegrado(),
             new FiltroConectoresFonte(),
             new FiltroFonteSuficiente());
 

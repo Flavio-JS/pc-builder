@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -70,7 +69,7 @@ public final class ValidadorCadastro {
 
     private static final Set<String> CAMPOS_DERIVADOS = Set.of(
             "capacidadeTotalMemoriaGB", "memoriaEmDualChannel", "correnteExigidaCPUAmperes",
-            "capacidadeVRMAmperes", "percentualUsoVRM", "folgaTermicaCooler",
+            "capacidadeVRMAmperes", "percentualUsoVRM",
             "frequenciaEfetivaMemoriaMTs", "latenciaEfetivaNs", "bandaEfetivaPCIeGBs",
             "perdaBandaPCIePercentual", "consumoTotalSistemaWatts", "consumoComMargemWatts",
             "requisitosFonte", "percentualCargaFonte", "capacidadeTotalArmazenamentoGB",

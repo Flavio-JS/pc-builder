@@ -51,10 +51,6 @@ public final class PlacaVideo extends Componente {
         return new Builder();
     }
 
-    public FabricanteChip getFabricanteChip() {
-        return fabricanteChip;
-    }
-
     public int getMemoriaVRAMGB() {
         return memoriaVRAMGB;
     }
@@ -73,10 +69,6 @@ public final class PlacaVideo extends Componente {
 
     public int getComprimentoMm() {
         return comprimentoMm;
-    }
-
-    public int getEspessuraSlots() {
-        return espessuraSlots;
     }
 
     public int getTdpWatts() {
@@ -109,10 +101,6 @@ public final class PlacaVideo extends Componente {
 
     public int getIndiceDesempenhoGPU() {
         return indiceDesempenhoGPU;
-    }
-
-    public Boolean getPossuiRayTracing() {
-        return possuiRayTracing;
     }
 
     @Override

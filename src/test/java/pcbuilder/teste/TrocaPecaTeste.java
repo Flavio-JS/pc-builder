@@ -40,7 +40,6 @@ import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
-import pcbuilder.relatorio.FormatadorComponente;
 import pcbuilder.relatorio.FormatadorMoeda;
 import pcbuilder.relatorio.ResumoMontagem;
 import pcbuilder.servico.MontagemGuiada;

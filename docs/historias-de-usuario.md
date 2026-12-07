@@ -42,9 +42,8 @@ Ordem **fixa** das etapas e obrigatoriedade:
 **Decisões de escopo (trabalho de faculdade):**
 
 * **Sem perfil de uso**: `L01` e `L07` usam `gpu.resolucaoAlvo` como referência; `L08` (RAM/disco por finalidade) **não é aplicada**.
-* **Sem cooler e sem gabinete**: `L03` (cooler ↔ CPU) **não é aplicada** e `C08`/`C11`/`C13` ficam `NAO APLICAVEL`.
+* **Sem cooler, gabinete e monitor**: essas categorias não existem no domínio (o enum `CategoriaComponente` tem 6 valores), então `L03` (cooler ↔ CPU) **não é aplicada** e `C08`/`C11`/`C13` ficam `NAO APLICAVEL`.
 * **Sem modo catálogo e sem busca**: o único caminho de entrada é `[1] Montar PC (guiado)`.
-* **Cooler, gabinete e monitor fora do escopo**: `C08`, `C11` e `C13` ficam `NAO APLICAVEL`.
 
 ### 2.2 Filtro (bloqueia) × Aviso (não bloqueia)
 
@@ -138,7 +137,7 @@ PARA QUE nenhuma etapa da montagem ofereça uma peça com cadastro incompleto ou
 - Todo item tem `id` único, `precoMedioBRL` preenchido (o preço vem sempre do mock) e os campos obrigatórios da seção 2 do modelo de dados;
 - A carga aplica as 10 verificações do checklist (seção 18 do modelo de dados) e classifica cada problema em `ERRO` (registro descartado) ou `AVISO` (usável com ressalva);
 - Ao final o console imprime `Base carregada: <total> componentes, <n> erro(s), <m> aviso(s).` — na base atual: `Base carregada: 17230 componentes, 0 erro(s), 0 aviso(s).`;
-- Com `--validar-base` e pelo menos 1 erro, o programa encerra com código `2`;
+- Com pelo menos 1 erro na base, o programa encerra com código `2`;
 - A validação devolve objeto de resultado; **nenhum** `System.exit` no meio da carga;
 - A base é carregada **uma única vez** por execução e compartilhada por todas as etapas.
 
@@ -147,7 +146,7 @@ PARA QUE nenhuma etapa da montagem ofereça uma peça com cadastro incompleto ou
 - ✅ **ST-001.2 (Domínio):** subclasses `Processador`, `PlacaMae`, `Memoria`, `PlacaVideo`, `Armazenamento`, `Fonte` com os campos atômicos das seções 3–8 do modelo de dados (objetos **imutáveis**).
 - ✅ **ST-001.3 (Dados/Mock):** `pcbuilder/mock/LeitorBaseMock.java` (leitura de `base/componentes.json` com o parser `pcbuilder/json/Json.java`) e `CatalogoMock.java` (agregação em `Map<CategoriaComponente, List<Componente>>`), incluindo os pares incompatíveis e as fontes com diferentes combinações de conectores.
 - ✅ **ST-001.4 (Regras):** `ValidadorCadastro` + `ProblemaCadastro` + `ResultadoValidacao` (`pcbuilder/servico/`) com as 10 verificações do checklist.
-- ✅ **ST-001.5 (CLI):** `--validar-base` em `Main`, imprimindo o resumo e definindo o código de saída.
+- ✅ **ST-001.5 (CLI):** `Main` imprime o resumo da validação e define o código de saída.
 - ✅ **ST-001.6 (Teste):** 1 caso por verificação do checklist, `id` duplicado, contagem de itens por categoria e presença dos pares incompatíveis.
 - ✅ **ST-001.7 (Dados/Mock):** conversor `tools/java/pcbuilder/ferramentas/` + `scripts/gerar-base.*`, que gera o JSON a partir do `buildcores-open-db` com heurísticas documentadas em [`base-mockada.md`](./base-mockada.md). **É ferramenta de desenvolvimento, não parte do produto**: não entra no build do app e deve ser removida na entrega final (ver checklist na [seção 10](#10-checklist-de-encerramento-limpeza-antes-da-entrega)).
 
@@ -190,7 +189,7 @@ PARA QUE eu comece a montagem sem precisar saber quais peças existem ou combina
 
 ### HU-003: Exibir apenas componentes compatíveis em cada etapa
 
-**Status:** ✅ implementada — motor de filtro (`pcbuilder/analise/filtro/`) e renderização da lista filtrada em `TelaEtapa`; as telas das etapas 2 a 6 entram nas HUs 005–009. A `C06` não oculta modelo nenhum (toda GPU encaixa): ela decide a **obrigatoriedade** da etapa 4 (`FiltroVideoIntegrado.exigePlacaVideo`), usada na HU-007.
+**Status:** ✅ implementada — motor de filtro (`pcbuilder/analise/filtro/`) e renderização da lista filtrada em `TelaEtapa`; as telas das etapas 2 a 6 entram nas HUs 005–009. A `C06` não oculta modelo nenhum (toda GPU encaixa): ela decide a **obrigatoriedade** da etapa 4 em `OrdemEtapas.obrigatoria(etapa, montagem)`, usada na HU-007.
 
 *Persona: usuário iniciante (leigo)*
 
@@ -205,12 +204,11 @@ PARA QUE eu não perca tempo lendo opções que nem vão funcionar juntas.
 - O rodapé informa a contagem: `2 componentes compativeis (1 oculto por incompatibilidade)`;
 - `[M] Ver ocultos` lista os itens removidos **com o motivo em uma linha** (ex.: `ASUS TUF B650-Plus - incompativel: soquete AM5 x processador LGA1700`), sem permitir selecioná-los;
 - Se **nenhum** item for compatível, imprime `Nenhum componente compativel com a sua configuracao ate aqui.` + o motivo predominante + `[0] Voltar` para trocar a peça anterior;
-- O filtro é recalculado a cada etapa (sem cache), refletindo qualquer troca feita na HU-011;
-- Com `--explicar-filtro`, cada item oculto também é impresso no `stderr` (depuração).
+- O filtro é recalculado a cada etapa (sem cache), refletindo qualquer troca feita na HU-011.
 
 **Tarefas:**
 - ✅ **ST-003.1 (Regras):** interface `RegraFiltro` (`pcbuilder/analise/filtro/RegraFiltro.java`) com `CategoriaComponente categoriaAfetada()` e `Optional<String> motivoIncompatibilidade(Montagem atual, Componente candidato)` — devolve o motivo quando o item deve ser **ocultado**.
-- ✅ **ST-003.2 (Regras):** implementações `FiltroSoquete` (C01), `FiltroTipoMemoria` (C02), `FiltroSlotsMemoria` (C03), `FiltroSlotArmazenamento` (C04), `FiltroSlotPcie` (C05), `FiltroVideoIntegrado` (C06), `FiltroConectoresFonte` (C10) e `FiltroFonteSuficiente` (C14), mais `FiltroMemoriaECC` (C12, exigido pelos critérios de aceite).
+- ✅ **ST-003.2 (Regras):** implementações `FiltroSoquete` (C01), `FiltroTipoMemoria` (C02), `FiltroSlotsMemoria` (C03), `FiltroSlotArmazenamento` (C04), `FiltroSlotPcie` (C05), `FiltroConectoresFonte` (C10) e `FiltroFonteSuficiente` (C14), mais `FiltroMemoriaECC` (C12, exigido pelos critérios de aceite). A `C06` não oculta peça nenhuma e é aplicada como obrigatoriedade da etapa 4 em `OrdemEtapas`.
 - ✅ **ST-003.3 (Regras):** `FiltroEtapa` (`pcbuilder/analise/filtro/FiltroEtapa.java`) com `filtrar(categoria, montagem)` devolvendo `ListaFiltrada` (`compativeis`, `ocultos` + motivo, `totalOriginal`).
 - ✅ **ST-003.4 (CLI):** integrar `FiltroEtapa` na `TelaEtapa`, com a contagem de ocultos e o comando `[M]`.
 - ✅ **ST-003.5 (CLI):** mensagem de "nenhum compatível" com o motivo predominante (contagem de motivos) e retorno à etapa anterior.
@@ -220,7 +218,7 @@ PARA QUE eu não perca tempo lendo opções que nem vão funcionar juntas.
 
 ### HU-004: Avisar quando uma peça já escolhida limita a nova (sem bloquear)
 
-**Status:** ✅ implementada — motor em `pcbuilder/analise/limitacao/` (C02, C09, L01, L02, L04–L07, L09–L11) e renderização do `[!]` em `TelaEtapa`; as telas das etapas 2 a 6 entram nas HUs 005–009. O comando `--detalhar-limitacoes` agora imprime os dados que faltam para calcular ao selecionar uma peça.
+**Status:** ✅ implementada — motor em `pcbuilder/analise/limitacao/` (C02, C09, L01, L02, L04–L07, L09–L11) e renderização do `[!]` em `TelaEtapa`; as telas das etapas 2 a 6 entram nas HUs 005–009.
 
 *Persona: usuário iniciante (leigo)*
 
@@ -245,7 +243,7 @@ PARA QUE eu decida com consciência se aceito a perda ou se troco a outra peça 
 - `L01` e `L07` usam `gpu.resolucaoAlvo` como referência de resolução;
 - Cada aviso tem severidade `AVISO` (perda de desempenho) ou `RISCO` (ex.: uso de VRM > 80%, pico de energia acima do trilho 12 V), impressa no início da linha;
 - Os avisos são **acumulados** na montagem (`List<Limitacao>`) e reaparecem no resumo (HU-010);
-- Regra sem dados suficientes **não** gera aviso falso: aparece `Sem dados para calcular` apenas com `--detalhar-limitacoes`;
+- Regra sem dados suficientes **não** gera aviso falso;
 - Nenhum aviso altera o resultado do filtro da HU-003 (filtro e aviso são avaliados separadamente).
 
 **Tarefas:**
@@ -655,7 +653,7 @@ seção existe para não esquecermos disso.**
 6. Conferir que nada mais aponta para o que saiu:
    `grep -rn 'gerar-base\|ferramentas\|buildcores-open-db' README.md docs/*.md`
 7. Rodar tudo do zero: `rm -rf build && scripts/testar.sh &&
-   scripts/executar.sh --validar-base` → esperado `OK: 34 verificacoes,
+   scripts/executar.sh` → esperado `OK: 34 verificacoes,
    0 falha(s).` e `Base carregada: 17230 componentes, 0 erro(s), 0 aviso(s).`
 8. Marcar esta seção como ✅ e anotar a data da remoção.
 

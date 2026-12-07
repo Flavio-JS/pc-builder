@@ -10,7 +10,6 @@ import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.modelo.Armazenamento;
 import pcbuilder.modelo.Componente;
 import pcbuilder.modelo.Montagem;
-import pcbuilder.modelo.PlacaVideo;
 import pcbuilder.modelo.Processador;
 
 public final class CalculadoraConsumo {

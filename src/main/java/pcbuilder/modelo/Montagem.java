@@ -89,10 +89,6 @@ public final class Montagem {
                         || limitacao.getComponenteAfetado().getCategoria() == categoria);
     }
 
-    public void limparLimitacoes() {
-        limitacoes.clear();
-    }
-
     public void limpar() {
         pecas.clear();
         limitacoes.clear();

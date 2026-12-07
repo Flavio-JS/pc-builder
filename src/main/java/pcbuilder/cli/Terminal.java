@@ -17,11 +17,7 @@ public final class Terminal {
     private final PrintStream saida;
 
     public Terminal() {
-        this(new InputStreamReader(System.in));
-    }
-
-    public Terminal(Reader entrada) {
-        this(entrada, System.out);
+        this(new InputStreamReader(System.in), System.out);
     }
 
     public Terminal(Reader entrada, PrintStream saida) {

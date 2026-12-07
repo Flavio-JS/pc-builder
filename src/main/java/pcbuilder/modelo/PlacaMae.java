@@ -92,10 +92,6 @@ public final class PlacaMae extends Componente {
         return comprimentoMm;
     }
 
-    public int getLarguraMm() {
-        return larguraMm;
-    }
-
     public boolean isSuportaAtualizacaoBIOSSemCPU() {
         return suportaAtualizacaoBIOSSemCPU;
     }
@@ -182,10 +178,6 @@ public final class PlacaMae extends Componente {
 
     public int getQuantidadeConectoresCPU4pin() {
         return quantidadeConectoresCPU4pin;
-    }
-
-    public int getQuantidadeConectoresATX24pin() {
-        return quantidadeConectoresATX24pin;
     }
 
     @Override

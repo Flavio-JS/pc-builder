@@ -272,6 +272,7 @@ build/                       saida da compilacao (fora do git)
 
 * [`docs/diagrama-de-classes.mermaid`](docs/diagrama-de-classes.mermaid) — diagrama de classes resumido, com o fluxo e o papel de cada classe.
 * [`docs/diagrama-de-sequencia.mermaid`](docs/diagrama-de-sequencia.mermaid) — sequência do fluxo guiado, dos filtros, dos avisos e da troca de peça.
+* [`docs/fala-diagrama-de-classe.md`](docs/fala-diagrama-de-classe.md) — roteiro de fala (bloco a bloco) para apresentar o diagrama de classes.
 * [`docs/historias-de-usuario.md`](docs/historias-de-usuario.md) — as 11 HUs e as tasks.
 * [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md) — campos e regras C01–C15 / L01–L11.
 * [`docs/base-mockada.md`](docs/base-mockada.md) — como a base é gerada do OpenDB (regras, contagens, registros ignorados).

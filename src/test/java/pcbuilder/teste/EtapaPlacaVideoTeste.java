@@ -18,13 +18,11 @@ import pcbuilder.config.OrdemEtapas;
 import pcbuilder.enums.CategoriaComponente;
 import pcbuilder.enums.Chipset;
 import pcbuilder.enums.FormatoPlacaMae;
-import pcbuilder.enums.Resolucao;
 import pcbuilder.enums.Soquete;
 import pcbuilder.enums.TipoMemoria;
 import pcbuilder.enums.TipoMemoriaVRAM;
 import pcbuilder.mock.CatalogoMock;
 import pcbuilder.modelo.Componente;
-import pcbuilder.modelo.Limitacao;
 import pcbuilder.modelo.Montagem;
 import pcbuilder.modelo.PlacaMae;
 import pcbuilder.modelo.PlacaVideo;
@@ -64,10 +62,6 @@ public final class EtapaPlacaVideoTeste {
                 OrdemEtapas.obrigatoria(4, comVideo));
         Assercao.verdadeiro("C06: CPU sem video integrado torna a etapa obrigatoria",
                 OrdemEtapas.obrigatoria(4, semVideo));
-        Assercao.verdadeiro("C06: exige placa de video sem iGPU",
-                OrdemEtapas.exigePlacaVideo(semVideo));
-        Assercao.falso("C06: nao exige placa de video com iGPU",
-                OrdemEtapas.exigePlacaVideo(comVideo));
         for (int etapa = 1; etapa <= OrdemEtapas.TOTAL_ETAPAS; etapa++) {
             if (etapa != 4) {
                 Assercao.verdadeiro("C06: etapa " + etapa + " continua obrigatoria",

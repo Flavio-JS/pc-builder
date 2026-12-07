@@ -14,7 +14,6 @@ import pcbuilder.analise.filtro.FiltroMemoriaECC;
 import pcbuilder.analise.filtro.FiltroSlotsMemoria;
 import pcbuilder.analise.filtro.FiltroSoquete;
 import pcbuilder.analise.filtro.FiltroTipoMemoria;
-import pcbuilder.analise.filtro.FiltroVideoIntegrado;
 import pcbuilder.analise.filtro.ItemOculto;
 import pcbuilder.analise.filtro.ListaFiltrada;
 import pcbuilder.cli.TabelaComponentes;
@@ -67,7 +66,6 @@ public final class FiltroEtapaTeste {
         fonteSemConectorCpu();
         fonteFracaEOcultada();
         memoriaEcc();
-        videoIntegradoNaoOcultaGpu();
         nenhumCompativel();
         telaListaFiltrada();
         telaSemCompativeis();
@@ -464,24 +462,6 @@ public final class FiltroEtapaTeste {
                 new FiltroMemoriaECC().motivoIncompatibilidade(soCpu, ecc)
                         .filter(motivo -> motivo.contains("processador sem suporte a ECC"))
                         .isPresent());
-    }
-
-    private static void videoIntegradoNaoOcultaGpu() {
-        Processador comVideo = CPUS.stream().map(Processador.class::cast)
-                .filter(Processador::isPossuiVideoIntegrado).findFirst()
-                .orElseThrow(() -> new IllegalStateException("base sem CPU com video integrado"));
-        Processador semVideo = CPUS.stream().map(Processador.class::cast)
-                .filter(cpu -> !cpu.isPossuiVideoIntegrado()).findFirst()
-                .orElseThrow(() -> new IllegalStateException("base sem CPU sem video integrado"));
-        PlacaVideo gpu = (PlacaVideo) PLACAS_VIDEO.get(0);
-
-        Assercao.falso("C06: CPU com video integrado nao obriga GPU",
-                FiltroVideoIntegrado.exigePlacaVideo(montagem(comVideo)));
-        Assercao.verdadeiro("C06: CPU sem video integrado obriga GPU",
-                FiltroVideoIntegrado.exigePlacaVideo(montagem(semVideo)));
-        Assercao.verdadeiro("C06: a regra nao oculta nenhuma GPU",
-                new FiltroVideoIntegrado().motivoIncompatibilidade(montagem(semVideo), gpu)
-                        .isEmpty());
     }
 
     private static void nenhumCompativel() {

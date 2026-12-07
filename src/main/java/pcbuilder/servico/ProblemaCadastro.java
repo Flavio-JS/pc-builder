@@ -28,14 +28,6 @@ public final class ProblemaCadastro {
         return nivel;
     }
 
-    public String getIdComponente() {
-        return idComponente;
-    }
-
-    public String getCampo() {
-        return campo;
-    }
-
     public String getDescricao() {
         return descricao;
     }

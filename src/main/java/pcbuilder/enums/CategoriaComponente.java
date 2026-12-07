@@ -7,10 +7,7 @@ public enum CategoriaComponente {
     MEMORIA("Memoria"),
     PLACA_VIDEO("Placa de Video"),
     ARMAZENAMENTO("Armazenamento"),
-    FONTE("Fonte"),
-    COOLER("Cooler"),
-    GABINETE("Gabinete"),
-    MONITOR("Monitor");
+    FONTE("Fonte");
 
     private final String rotulo;
 

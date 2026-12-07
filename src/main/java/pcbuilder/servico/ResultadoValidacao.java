@@ -19,10 +19,6 @@ public final class ResultadoValidacao {
         this.problemas = List.copyOf(problemas);
     }
 
-    public List<Componente> getRegistros() {
-        return registros;
-    }
-
     public List<Componente> getRegistrosValidos() {
         return registrosValidos;
     }
@@ -35,16 +31,6 @@ public final class ResultadoValidacao {
         List<ProblemaCadastro> filtrados = new ArrayList<>();
         for (ProblemaCadastro problema : problemas) {
             if (problema.getNivel() == nivel) {
-                filtrados.add(problema);
-            }
-        }
-        return filtrados;
-    }
-
-    public List<ProblemaCadastro> getProblemasDe(String idComponente) {
-        List<ProblemaCadastro> filtrados = new ArrayList<>();
-        for (ProblemaCadastro problema : problemas) {
-            if (problema.getIdComponente() != null && problema.getIdComponente().equals(idComponente)) {
                 filtrados.add(problema);
             }
         }

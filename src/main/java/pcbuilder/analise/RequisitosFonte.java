@@ -77,18 +77,12 @@ public final class RequisitosFonte {
     }
 
     public static int disponivel(Fonte fonte, TipoConector tipo) {
-        switch (tipo) {
-            case PCIE_16:
-                return fonte.getQuantidadeConectores16pin12VHPWR();
-            case PCIE_8:
-                return fonte.getQuantidadeConectoresPCIe8pin();
-            case PCIE_6:
-                return fonte.getQuantidadeConectoresPCIe6pin();
-            case CPU_8:
-                return fonte.getQuantidadeConectoresCPU8pin();
-            default:
-                return 0;
-        }
+        return switch (tipo) {
+            case PCIE_16 -> fonte.getQuantidadeConectores16pin12VHPWR();
+            case PCIE_8 -> fonte.getQuantidadeConectoresPCIe8pin();
+            case PCIE_6 -> fonte.getQuantidadeConectoresPCIe6pin();
+            case CPU_8 -> fonte.getQuantidadeConectoresCPU8pin();
+        };
     }
 
     public static String descricaoConectores(Montagem montagem) {

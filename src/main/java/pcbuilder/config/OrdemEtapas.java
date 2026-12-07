@@ -26,10 +26,6 @@ public final class OrdemEtapas {
     private OrdemEtapas() {
     }
 
-    public static List<CategoriaComponente> categorias() {
-        return CATEGORIAS;
-    }
-
     public static CategoriaComponente categoria(int etapa) {
         exigirEtapaValida(etapa);
         return CATEGORIAS.get(etapa - 1);
@@ -48,28 +44,12 @@ public final class OrdemEtapas {
         return ROTULOS_CURTOS.get(etapa - 1);
     }
 
-    public static boolean obrigatoria(int etapa) {
-        exigirEtapaValida(etapa);
-        return true;
-    }
-
     public static boolean obrigatoria(int etapa, Montagem montagem) {
         exigirEtapaValida(etapa);
         if (etapa != ETAPA_PLACA_VIDEO) {
             return true;
         }
         return !cpuComVideoIntegrado(montagem);
-    }
-
-    public static boolean exigePlacaVideo(Montagem montagem) {
-        if (montagem == null) {
-            return false;
-        }
-        return montagem.obter(CategoriaComponente.CPU)
-                .filter(Processador.class::isInstance)
-                .map(Processador.class::cast)
-                .map(cpu -> !cpu.isPossuiVideoIntegrado())
-                .orElse(false);
     }
 
     private static boolean cpuComVideoIntegrado(Montagem montagem) {

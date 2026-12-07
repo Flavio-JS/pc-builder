@@ -51,20 +51,13 @@ public final class ResumoArmazenamento {
         if (armazenamento.getFormato() == null) {
             return "";
         }
-        switch (armazenamento.getFormato()) {
-            case M2_2280:
-                return "M.2 2280";
-            case M2_2242:
-                return "M.2 2242";
-            case M2_22110:
-                return "M.2 22110";
-            case SATA_2_5:
-                return "2.5\"";
-            case SATA_3_5:
-                return "3.5\"";
-            default:
-                return "";
-        }
+        return switch (armazenamento.getFormato()) {
+            case M2_2280 -> "M.2 2280";
+            case M2_2242 -> "M.2 2242";
+            case M2_22110 -> "M.2 22110";
+            case SATA_2_5 -> "2.5\"";
+            case SATA_3_5 -> "3.5\"";
+        };
     }
 
     private static String capacidade(int gigabytes) {

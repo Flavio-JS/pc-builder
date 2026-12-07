@@ -39,12 +39,7 @@ public final class EtapaPlacaVideo {
     private final boolean aPartirDoResumo;
 
     public EtapaPlacaVideo(Terminal terminal, MontagemGuiada fluxo, FiltroEtapa filtro) {
-        this(terminal, fluxo, filtro, new AvaliadorLimitacoes());
-    }
-
-    public EtapaPlacaVideo(Terminal terminal, MontagemGuiada fluxo, FiltroEtapa filtro,
-            AvaliadorLimitacoes avaliador) {
-        this(terminal, fluxo, filtro, avaliador, false);
+        this(terminal, fluxo, filtro, new AvaliadorLimitacoes(), false);
     }
 
     public EtapaPlacaVideo(Terminal terminal, MontagemGuiada fluxo, FiltroEtapa filtro,

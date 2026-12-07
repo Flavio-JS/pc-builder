@@ -49,7 +49,8 @@ sequenceDiagram
             loop para cada regra da categoria
                 FE->>FE: motivoIncompatibilidade(montagem, candidato)
             end
-            Note over FE: 9 regras duras: C01, C02, C03, C12, C04, C05, C06, C10 e C14
+            Note over FE: 8 regras duras: C01, C02, C03, C12, C04, C05, C10 e C14
+            Note over FE: C06 (GPU obrigatoria sem iGPU) e decidida por OrdemEtapas
 
             FE-->>SF: ListaFiltrada (compatíveis + ocultos)
             SF->>AL: avaliarLista(montagem, compatíveis)

@@ -66,14 +66,6 @@ public final class CatalogoMock {
         return todos().size();
     }
 
-    public Map<CategoriaComponente, Integer> quantidadePorCategoria() {
-        Map<CategoriaComponente, Integer> quantidades = new EnumMap<>(CategoriaComponente.class);
-        for (Map.Entry<CategoriaComponente, List<Componente>> entrada : componentesPorCategoria.entrySet()) {
-            quantidades.put(entrada.getKey(), entrada.getValue().size());
-        }
-        return quantidades;
-    }
-
     public ResultadoValidacao getResultadoValidacao() {
         return resultadoValidacao;
     }

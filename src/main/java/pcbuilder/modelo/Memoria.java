@@ -64,10 +64,6 @@ public final class Memoria extends Componente {
         return latenciaCAS;
     }
 
-    public Double getTensaoVolts() {
-        return tensaoVolts;
-    }
-
     public boolean isPerfilEXPO() {
         return perfilEXPO;
     }

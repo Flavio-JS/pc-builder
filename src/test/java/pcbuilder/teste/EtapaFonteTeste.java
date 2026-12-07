@@ -7,7 +7,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import pcbuilder.analise.CalculadoraConsumo;
-import pcbuilder.analise.ComponentesDaMontagem;
 import pcbuilder.analise.RequisitosFonte;
 import pcbuilder.analise.filtro.FiltroConectoresFonte;
 import pcbuilder.analise.filtro.FiltroEtapa;

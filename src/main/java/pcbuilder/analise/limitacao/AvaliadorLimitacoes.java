@@ -29,11 +29,7 @@ public final class AvaliadorLimitacoes {
     private final List<RegraLimitacao> regras;
 
     public AvaliadorLimitacoes() {
-        this(REGRAS_PADRAO);
-    }
-
-    public AvaliadorLimitacoes(List<RegraLimitacao> regras) {
-        this.regras = List.copyOf(regras);
+        this.regras = REGRAS_PADRAO;
     }
 
     public List<Limitacao> avaliar(Montagem atual, Componente candidato) {

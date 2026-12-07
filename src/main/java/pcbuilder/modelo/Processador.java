@@ -67,10 +67,6 @@ public final class Processador extends Componente {
         return nucleosFisicos;
     }
 
-    public int getThreads() {
-        return threads;
-    }
-
     public int getFrequenciaBaseMHz() {
         return frequenciaBaseMHz;
     }
@@ -115,20 +111,12 @@ public final class Processador extends Componente {
         return suportaECC;
     }
 
-    public int getVersaoPCIeMaxima() {
-        return versaoPCIeMaxima;
-    }
-
     public int getPistasPCIeLivres() {
         return pistasPCIeLivres;
     }
 
     public boolean isPossuiVideoIntegrado() {
         return possuiVideoIntegrado;
-    }
-
-    public boolean isDesbloqueadoOverclock() {
-        return desbloqueadoOverclock;
     }
 
     public int getIndiceDesempenhoSingleThread() {
